@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement to LAMRABTI-LANG or LAM-E.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      description: Explain the engineering, mathematical or workflow need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: identity
+    attributes:
+      label: Project identity
+      options:
+        - label: I understand the project name remains LAMRABTI-LANG and the language name remains LAM-E.
+          required: true

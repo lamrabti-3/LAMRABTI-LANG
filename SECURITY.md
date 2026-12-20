@@ -1,7 +1,7 @@
 # Security Policy
 
-LAMRABTI-LANG مشروع تعليمي. لا ترفع مفاتيح API أو كلمات المرور أو بيانات شخصية إلى Issues أو Pull Requests أو ملفات المستودع.
+Please do not publish passwords, API keys, access tokens, personal data or private files in public issues.
 
-عند العثور على مشكلة أمنية تؤثر في المفسّر أو خادم الاستوديو، لا ترفق أسراراً أو ملفات مستخدمين. افتح بلاغاً خاصاً عبر قنوات GitHub الأمنية المتاحة للمستودع، أو تواصل مع مالك المشروع مباشرة.
+For a suspected security vulnerability, use GitHub's **Private vulnerability reporting** feature if it is enabled for this repository. If it is not enabled, contact the maintainer privately through GitHub rather than posting exploit details publicly. Public issue reports should contain only non-sensitive reproduction information.
 
-خادم الاستوديو في هذا الإصدار مخصص للتشغيل المحلي/شبكة Wi-Fi موثوقة، وليس للنشر المكشوف على الإنترنت العام.
+This project is experimental. Do not use it as a security-critical, safety-critical or certified engineering system.

@@ -1,30 +1,45 @@
-# المساهمة في LAMRABTI-LANG
+# Contributing | المساهمة
 
-شكراً لاهتمامك بالمساهمة. اسم المشروع `LAMRABTI-LANG` واسم اللغة `LAM-E` ثابتان، ولا ينبغي تغييرهما في التوثيق أو الواجهة أو رسائل المفسّر.
+Thank you for helping improve **LAMRABTI-LANG** and **LAM-E**. The project and language names are fixed and must not be renamed.
 
-## قبل تعديل الكود
+## Before opening an issue
 
-1. اقرأ `PROJECT_IDENTITY.md` ومرجع اللغة في `docs/language-reference.md`.
-2. حدد هل التعديل يخص مفسّر الحسابات `lam.py` أم محلّل الرسم `studio/geometry.py` أم واجهة الاستوديو.
-3. لا تخلط قواعد الحسابات مع أوامر الرسم.
-4. لا تضف دعماً غير موجود في الكود إلى الوثائق قبل تنفيذه واختباره.
+- Search existing issues first.
+- Include the exact project version and device/OS details when relevant.
+- For a parser or drawing bug, attach the smallest `.lam` example that reproduces it.
+- Explain expected output and actual output.
+- Remove tokens, passwords, private information and unrelated personal files.
 
-## الاختبارات المطلوبة
+## Pull requests
 
-```bash
-python -m unittest discover -s tests -v
-python tools/check_house.py
-```
+1. Keep each change focused.
+2. Do not silently change the language name, repository identity or file extensions.
+3. Do not add undocumented syntax as if it were already supported.
+4. Update the documentation and examples when behavior changes.
+5. State what you actually tested. Do not report tests that were not run.
 
-أضف اختباراً لكل سلوك جديد، واختبار رفض للمدخلات غير الصالحة عندما يكون ذلك مناسباً. حافظ على اجتياز أمثلة الإصدارات السابقة أو وثّق سبب كسر التوافق في `CHANGELOG.md`.
+## Arabic and English
 
-## توثيق التجارب
+Documentation changes should preserve both Arabic and English information when practical. Keep technical identifiers, command spelling and code examples consistent between the two versions.
 
-كل تجربة جديدة تُضاف إلى `examples/` إذا كانت مثالاً تعليمياً أساسياً، أو `experiments/` إذا كانت دراسة/نموذجاً بحثياً. حدّد بوضوح المدخلات والافتراضات والوحدات، وسجّل نتيجة الاختبار وحدود الاستنتاج في `docs/EXPERIMENTS_AND_RESULTS.md`.
+---
 
-## أسلوب المراجعة
+# المساهمة بالعربية
 
-- لا تضع مفاتيح API أو كلمات مرور أو ملفات شخصية في المستودع.
-- تجنب الاعتماديات غير الضرورية؛ النواة الحالية تستخدم مكتبات Python القياسية.
-- حافظ على أسماء الملفات والأوامر المستقرة ما أمكن.
-- لا تصف المخططات التعليمية بأنها تصاميم معتمدة أو صالحة للتنفيذ.
+شكراً لمساهمتك في تطوير **LAMRABTI-LANG** و**LAM-E**. اسما المشروع واللغة ثابتان ولا ينبغي تغييرهما.
+
+## قبل فتح بلاغ
+
+- ابحث في البلاغات السابقة أولاً.
+- اذكر إصدار المشروع ومعلومات الجهاز والنظام عند الحاجة.
+- في أخطاء المحلّل أو الرسم، أرفق أصغر ملف `.lam` يعيد المشكلة.
+- وضّح النتيجة المتوقعة والنتيجة الفعلية.
+- احذف مفاتيح API وكلمات المرور والبيانات الشخصية والملفات غير المرتبطة بالمشكلة.
+
+## طلبات الدمج
+
+1. اجعل كل تغيير محدداً وواضحاً.
+2. لا تغيّر اسم اللغة أو هوية المستودع أو امتدادات الملفات دون موافقة صاحب المشروع.
+3. لا تضف صياغة غير موثقة على أنها مدعومة بالفعل.
+4. حدّث التوثيق والأمثلة عند تغيير السلوك.
+5. اذكر الاختبارات التي نفذتها فعلاً فقط.

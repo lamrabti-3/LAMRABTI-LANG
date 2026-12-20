@@ -1,121 +1,67 @@
+<div align="center">
+
+<img src="assets/LAM-E-GITHUB-SOCIAL-PREVIEW.png" alt="LAMRABTI-LANG — LAM-E engineering and mathematics language" width="100%" />
+
 # LAMRABTI-LANG
 
-**لغة البرمجة الرسمية: LAM-E**  
-**الإصدار الحالي: 0.8.1** · **الامتداد: `.lam`** · **الاستوديو: رسم هندسي ثنائي الأبعاد (2D)**
+### LAM-E · لغة تجريبية للرسم الهندسي والحسابات
 
-> هوية ثابتة: اسم المشروع هو `LAMRABTI-LANG`، واسم اللغة هو `LAM-E`. لا يتغير الاسمان بين الإصدارات.
+**An Arabic-first experimental language for mathematical thinking and 2D engineering drafting.**  
+**لغة تجريبية تبدأ بالعربية للتفكير الرياضي والرسم الهندسي ثنائي الأبعاد.**
 
-LAMRABTI-LANG مشروع تعليمي وهندسي يطوّر لغة عربية الأولوية باسم LAM-E. يجمع الإصدار الحالي بين مفسّر للحسابات والجبر والكميات ذات الوحدات الفيزيائية، واستوديو محلي لرسم المخططات الهندسية ثنائية الأبعاد.
+[English](README_EN.md) · [العربية](README_AR.md) · [Contact](docs/CONTACT.md) · [AI Prompt](docs/AI_MASTER_PROMPT.md) · [Install from Termux](docs/INSTALL-KIT-AR.md)
 
-## تعلّم LAM-E واستخدم الذكاء الاصطناعي معها
+[![GitHub stars](https://img.shields.io/github/stars/lamrabti-3/LAMRABTI-LANG?style=for-the-badge&logo=github&color=C89B3C)](https://github.com/lamrabti-3/LAMRABTI-LANG/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/lamrabti-3/LAMRABTI-LANG?style=for-the-badge&color=242424)](https://github.com/lamrabti-3/LAMRABTI-LANG/issues)
+[![Last commit](https://img.shields.io/github/last-commit/lamrabti-3/LAMRABTI-LANG?style=for-the-badge&color=C89B3C)](https://github.com/lamrabti-3/LAMRABTI-LANG/commits/main)
 
-ابدأ من [دليل تعلّم LAM-E بالعربية](docs/START_HERE_AR.md)، فهو يشرح ما هي اللغة، وكيف يعمل المفسّر والاستوديو، وكيف تثبّت المشروع وتشغّله، مع أمثلة عملية خطوة بخطوة.
+</div>
 
-إذا أردت أن تطلب من أي مساعد ذكاء اصطناعي إنشاء مخطط أو حسابات بلغة LAM-E، انسخ [الموجّه الرئيسي للذكاء الاصطناعي](docs/AI_MASTER_PROMPT_AR.md) وأرسله إليه أولاً، ثم اكتب وصفك ومقاساتك. الموجّه يوضح الصياغة الفعلية والأوامر المدعومة ويفصل بين ملفات الرسم وملفات الحسابات.
+---
 
-[فتح فهرس الوثائق الكامل](docs/INDEX_AR.md) · [مرجع اللغة](docs/language-reference.md) · [مرجع الرسم](docs/drawing-language.md)
+## Explore the project | استكشف المشروع
 
-## ماذا يحتوي المشروع؟
+- **[Read in English](README_EN.md)** — overview, current scope, setup, examples and contribution guide.
+- **[اقرأ بالعربية](README_AR.md)** — تعريف المشروع، نطاق اللغة الحالي، التشغيل، الأمثلة والمساهمة.
 
-- **مفسّر LAM-E:** متغيرات وثوابت ودوال وشروط وحلقات وتعبيرات حسابية.
-- **حسابات هندسية:** المساحات والمحيطات والحجوم الأساسية.
-- **نواة فيزيائية:** الكتلة والطول والزمن والقوة والطاقة والضغط والكهرباء مع فحص أبعاد الوحدات.
-- **استوديو 2D:** خطوط وجدران ومستطيلات ودوائر وأبواب ونوافذ وقياسات ونصوص ونقاط.
-- **أدوات رسم:** شبكة وإحداثيات وتكبير وتحريك والتقاط هندسي وقيود أفقية/عمودية وتصدير SVG.
-- **تشغيل محلي عبر الشبكة:** يمكن فتح الاستوديو من حاسوب متصل بشبكة Wi-Fi نفسها التي يتصل بها الهاتف.
-- **دعم Termux:** سكربتات إعداد وتشغيل وإيقاف مضمنة في المشروع.
+## What is LAM-E? | ما هي LAM-E؟
 
-## لقطة من تجربة الأطلس الهندسي
+LAM-E is an experimental domain-focused language and workspace built around mathematical ideas and 2D drafting. The project is intended to make engineering-style descriptions, dimensions and geometric drawings easier to express and study, including through Arabic terminology.
 
-![معاينة أطلس LAM-E الهندسي](docs/images/engineering-atlas-preview.png)
+LAM-E لغة وبيئة عمل تجريبية تركّز على الأفكار الرياضية والرسم الهندسي ثنائي الأبعاد. هدف المشروع تسهيل التعبير عن الأبعاد والأشكال والدراسات الهندسية، مع دعم المصطلحات العربية.
 
-الملف القابل للتحرير موجود في `experiments/drawings/engineering-atlas.lam`.
+## Current scope | النطاق الحالي
 
-## التشغيل
+The drawing environment includes commands for line, wall, rectangle, circle, door, window, measurement, text and point. The calculation/evaluation environment is separate from the drawing editor; use the relevant examples and documentation for the exact syntax supported by your version.
 
-### Termux على Android
+تتضمن بيئة الرسم أوامر للخط والجدار والمستطيل والدائرة والباب والنافذة والقياس والكتابة والنقطة. بيئة الحساب والتقييم منفصلة عن محرر الرسم؛ ارجع إلى أمثلة الإصدار وتوثيقه لمعرفة الصياغة الدقيقة المدعومة.
 
-```bash
-pkg update -y
-pkg install python git -y
-unzip LAMRABTI-LANG-v0.8.1-GITHUB.zip
-cd LAMRABTI-LANG
-bash setup-termux.sh
-lam examples/physics_force.lam
-lam-studio
-```
+> **Scope note:** LAM-E's drawing workspace is 2D. It should not be described as a full 3D CAD kernel or a certified structural-analysis system.
+>
+> **تنبيه:** بيئة الرسم في LAM-E ثنائية الأبعاد. لا ينبغي وصفها بأنها محرك CAD ثلاثي الأبعاد متكامل أو نظام معتمد للتحليل الإنشائي.
 
-### Windows / Linux / macOS
+## Work with an AI assistant | العمل مع مساعد ذكاء اصطناعي
 
-يتطلب Python 3.10 أو أحدث. من مجلد المشروع:
+Start with the [LAM-E AI Master Prompt](docs/AI_MASTER_PROMPT.md). Give the assistant the current language documentation and sample files, then describe the shape, dimensions, units and required views. The assistant must verify syntax against the actual project files and must not invent unsupported commands.
 
-```bash
-python lam.py examples/physics_force.lam
-python studio/server.py
-```
+ابدأ بملف [الموجّه الرئيسي للذكاء الاصطناعي](docs/AI_MASTER_PROMPT.md). أرفق توثيق اللغة وأمثلتها الحالية، ثم اشرح الشكل والأبعاد والوحدات والمشاهد المطلوبة. يجب على المساعد التحقق من الصياغة من ملفات المشروع وعدم اختراع أوامر غير مدعومة.
 
-ثم افتح `http://127.0.0.1:8765` في المتصفح. لتشغيل الاستوديو على الهاتف والوصول إليه من حاسوب على الشبكة نفسها، استخدم سكربت Termux `lam-studio` واتبع عنوان LAN الذي يطبعه.
+## Get involved | شارك في التطوير
 
-### أمثلة جاهزة
+- Report a reproducible bug: [Open an issue](https://github.com/lamrabti-3/LAMRABTI-LANG/issues/new?template=bug_report.yml).
+- Suggest an improvement: [Open a feature request](https://github.com/lamrabti-3/LAMRABTI-LANG/issues/new?template=feature_request.yml).
+- Ask a general question: use [GitHub Discussions](https://github.com/lamrabti-3/LAMRABTI-LANG/discussions) after enabling Discussions in repository settings.
 
-```bash
-python lam.py examples/algebra.lam
-python lam.py examples/physics_force.lam
-python lam.py examples/electrical.lam
-python lam.py experiments/calculations/khufu-pyramid-study.lam
-```
+- أبلغ عن خطأ قابل لإعادة التجربة عبر [فتح بلاغ](https://github.com/lamrabti-3/LAMRABTI-LANG/issues/new?template=bug_report.yml).
+- اقترح ميزة عبر [طلب ميزة](https://github.com/lamrabti-3/LAMRABTI-LANG/issues/new?template=feature_request.yml).
+- للأسئلة العامة استخدم [المناقشات](https://github.com/lamrabti-3/LAMRABTI-LANG/discussions) بعد تفعيلها من إعدادات المستودع.
 
-ملفات الرسم تُفتح في استوديو LAM-E، ولا تُشغّل بمفسّر الحسابات:
+## Project identity | هوية المشروع
 
-- `examples/house-plan-2d.lam`
-- `examples/house-4-floors.lam`
-- `examples/bridge-viaduct-concept-2d.lam`
-- `experiments/drawings/engineering-atlas.lam`
+- **Repository / المستودع:** `LAMRABTI-LANG`
+- **Language / اللغة:** `LAM-E`
+- These two names are fixed project identifiers and should not be renamed.
 
-## الفحص والاختبارات
-
-```bash
-python -m unittest discover -s tests -v
-python tools/check_house.py
-```
-
-الاختبارات تغطي الحسابات والوحدات، صياغة اللغة، التحقق من الرسوم، وأمثلة الجسر والمنزل والأطلس. حالات `unit_error.lam` و`drawing-error.lam` أمثلة متعمدة لإظهار رفض المدخلات غير الصحيحة.
-
-## سجل التجارب والنتائج
-
-راجع [سجل التجارب والاستنتاجات](docs/EXPERIMENTS_AND_RESULTS.md) للاطلاع على التجارب المرفقة، ما تم فحصه فعلياً، والنتائج وحدودها.
-
-## بنية المشروع
-
-```text
-LAMRABTI-LANG/
-├── lam.py                         # مفسّر LAM-E العلمي
-├── studio/                        # استوديو الرسم 2D وخادمه
-├── examples/                      # أمثلة الحساب والرسم والاختبارات السلبية
-├── experiments/                   # أعمال وتجارب المشروع
-│   ├── calculations/               # ملفات الحسابات
-│   ├── drawings/                   # المخططات الهندسية الكبيرة
-│   └── archive/                    # مسودات سابقة محفوظة
-├── docs/                           # التوثيق والنتائج والمراجع
-├── tests/                          # اختبارات آلية
-├── tools/                          # أدوات الفحص
-├── setup-termux.sh
-├── start-termux.sh
-├── start-studio.sh
-├── stop-studio.sh
-└── VERSION
-```
-
-## النطاق والقيود
-
-LAM-E في هذا الإصدار مشروع تعليمي وتجريبي، وليس برنامج CAD معتمداً للتنفيذ الإنشائي. محرر الرسم الحالي ثنائي الأبعاد، ولا يوفر نمذجة CAD ثلاثية الأبعاد حقيقية أو تحليل عناصر محددة أو تحققاً من كودات البناء أو تصميماً تصنيعياً. الحسابات تعتمد على الأرقام العائمة ولا تقدم تحليل عدم اليقين. جميع نماذج الجسور والمباني والأثر التاريخي تعليمية؛ لا تستخدمها للتنفيذ أو السلامة من دون مراجعة هندسية مستقلة.
-
-يوضح [مرجع اللغة](docs/language-reference.md) جميع التعليمات والدوال والوحدات المدعومة حالياً. ويوضح [مرجع الرسم](docs/drawing-language.md) صيغة أوامر `.lam` الخاصة بالمخططات.
-
-## المساهمة والتطوير
-
-اقرأ [CONTRIBUTING.md](CONTRIBUTING.md) و[PROJECT_IDENTITY.md](PROJECT_IDENTITY.md) قبل تعديل المحرك أو الاستوديو. يجب أن تحافظ كل مساهمة على الاسمين `LAMRABTI-LANG` و`LAM-E`، وأن تضيف اختباراً عند إدخال سلوك جديد.
-
-## الرخصة
-
-MIT — راجع ملف [LICENSE](LICENSE).
+**Maintainer:** [@lamrabti-3](https://github.com/lamrabti-3)  
+**Contact policy:** GitHub Issues and Discussions; no personal phone number or private email is published. See [CONTACT](docs/CONTACT.md).  
+**Brand guide:** [Fixed names and visual identity](docs/BRAND-GUIDE.md).

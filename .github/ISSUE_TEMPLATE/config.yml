@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: General questions and discussions
+    url: https://github.com/lamrabti-3/LAMRABTI-LANG/discussions
+    about: Enable GitHub Discussions in repository settings before using this channel.
