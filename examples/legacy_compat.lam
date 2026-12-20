@@ -1,0 +1,30 @@
+// Backward-compatibility smoke test from LAM 0.1 syntax
+دع name = "LAMRABTI"
+دع version = 0.1
+اطبع("Welcome to " + name)
+
+إذا version >= 0.1 {
+    اطبع("Language is working!")
+}
+
+دالة جمع(a, b) {
+    أرجع a + b
+}
+
+دع result = جمع(10, 20)
+اطبع("Result:")
+اطبع(result)
+
+دع x = 1
+دع total = 0
+طالما x <= 5 {
+    total = total + x
+    x = x + 1
+}
+اطبع("Total:")
+اطبع(total)
+إذا total == 15 {
+    اطبع("TEST PASSED")
+} وإلا {
+    اطبع("TEST FAILED")
+}

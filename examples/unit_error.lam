@@ -1,0 +1,5 @@
+// This file should fail: adding metres to seconds is physically invalid.
+دع المسافة = 5 * متر
+دع الزمن = 2 * ثانية
+دع نتيجة_خاطئة = المسافة + الزمن
+اطبع(نتيجة_خاطئة)

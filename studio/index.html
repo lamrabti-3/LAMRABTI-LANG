@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151a21">
+<title>LAM-E 0.8.1 | Desktop Engineering Studio</title>
+<style>
+:root{--ink:#20252b;--muted:#65707d;--gold:#bd9440;--gold2:#e2c477;--paper:#fffefa;--line:#e8e5dd;--panel:#f4f5f7;--red:#b83b42;--green:#24764f;--dark:#151a21}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#e9edf1;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,textarea,input,select{font:inherit}
+.app{max-width:1600px;margin:0 auto;min-height:100vh;padding:14px;display:flex;flex-direction:column;gap:12px}
+.top{background:var(--dark);color:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 24px #10182020}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #b99243;border-radius:12px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:20px}.brand h1{font-size:17px;margin:0;letter-spacing:.2px}.brand p{font-size:11px;color:#b8c0ca;margin:3px 0 0}.version{font-size:11px;color:var(--gold2);border:1px solid #80652f;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.toolbar{background:#fff;border:1px solid #e1e5e9;border-radius:14px;padding:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 3px 12px #10182008}
+button{border:0;border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:700;font-size:13px;transition:transform .12s,opacity .12s}button:active{transform:scale(.98)}button:disabled{opacity:.38;cursor:not-allowed}.primary{background:var(--dark);color:#fff}.gold{background:var(--gold);color:#17191c}.soft{background:#edf0f3;color:#29313a}.danger{background:#fbe9e9;color:#a52d35}.toolbar .divider{height:28px;width:1px;background:#e5e8eb;margin:0 3px}.speed{display:flex;align-items:center;gap:8px;padding:4px 8px;color:#4b5560;font-size:12px}.speed input{width:95px;accent-color:var(--gold)}.speed strong{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}.sample-picker{display:flex;align-items:center;gap:6px;font-size:12px;color:#59636e}.sample-picker select{border:1px solid #dfe3e7;background:#f8f9fa;border-radius:9px;padding:8px 9px;color:#303943;font-weight:700;max-width:180px}.view-btn{min-width:36px;font-size:18px;padding:6px 10px!important}.toolbar button:focus-visible,.sample-picker select:focus-visible{outline:3px solid #d7b76f;outline-offset:2px}
+.workspace{display:grid;grid-template-columns:minmax(520px, 1.45fr) minmax(360px, .83fr);gap:12px;flex:1;min-height:610px}.panel{background:#fff;border:1px solid #e1e5e9;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:0;box-shadow:0 4px 16px #10182008}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #edf0f2;gap:10px}.panel-head h2{margin:0;font-size:14px}.sub{font-size:11px;color:var(--muted)}
+.editor-wrap{display:flex;flex-direction:column;flex:1;min-height:340px;background:#fff}.editor-top{background:#f7f8f9;padding:8px 12px;display:flex;justify-content:space-between;color:#69737f;font-size:11px;border-bottom:1px solid #edf0f2}.editor{width:100%;height:100%;flex:1;resize:none;border:0;outline:0;padding:15px;line-height:1.85;font-family:ui-monospace,"Noto Sans Arabic",Consolas,monospace;font-size:13px;color:#242a31;direction:rtl;text-align:right;tab-size:4;white-space:pre;overflow:auto;background:linear-gradient(90deg,#fafafa 0,#fafafa 43px,#fff 43px)}
+.footer-hint{padding:9px 13px;background:#fafbfc;border-top:1px solid #edf0f2;color:#69737f;font-size:11px;line-height:1.7}.canvas-panel{position:relative}.canvas-head-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pill{font-size:11px;color:#4c5965;background:#f1f3f5;border-radius:99px;padding:5px 8px}.stage{background:var(--paper);position:relative;flex:1;min-height:560px;height:clamp(560px,70vh,980px);overflow:hidden}.stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.canvas-foot{padding:8px 12px;border-top:1px solid #edf0f2;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#67727d;font-size:11px}.progress{height:4px;background:#edf0f2}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .12s}.statusbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dot{width:7px;height:7px;border-radius:50%;background:#98a2ad;display:inline-block;margin-left:5px}.dot.ok{background:#26955e}.dot.err{background:#c43c44}.error{display:none;background:#fff0f0;border:1px solid #f0c4c6;color:#9d2830;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6}.error.show{display:block}.command-search{padding:6px 10px;border-top:1px solid #edf0f2;background:#fcfcfc}.command-search input{width:100%;border:1px solid #e1e5e9;border-radius:8px;padding:7px 9px;font-size:12px;outline:0}.command-search input:focus{border-color:#bd9440}.command-list{max-height:150px;overflow:auto;border-top:1px solid #edf0f2;padding:7px 10px;display:flex;flex-direction:column;gap:4px;background:#fcfcfc}.command{display:flex;align-items:center;gap:8px;font-size:11px;color:#68727e;padding:4px 7px;border-radius:7px}.command.active{background:#f8f0dc;color:#553f14}.command.done{color:#26734e}.command .num{font-variant-numeric:tabular-nums;color:#9aa3ac;min-width:22px}.command .tick{margin-right:auto}.legend{font-size:10px;color:#88929d}.empty-note{position:absolute;inset:0;display:grid;place-items:center;color:#9aa2aa;pointer-events:none;text-align:center;padding:24px;font-size:13px}.empty-note strong{display:block;color:#66717c;margin-bottom:6px}.toolbar{position:relative}.canvas-head-meta .pill{font-variant-numeric:tabular-nums}.canvas-foot{min-height:38px}.command{border-inline-start:3px solid transparent}.command.done{border-inline-start-color:#3b9a6b}.command.active{border-inline-start-color:#bd9440}.editor{direction:ltr;text-align:left;unicode-bidi:plaintext}.editor-top{direction:ltr}.error{margin:8px 10px 0}.sample-picker select{direction:rtl}
+.zoom-control{display:flex;align-items:center;gap:7px;padding:4px 8px;border:1px solid #e6e8eb;border-radius:10px;background:#fafbfc;color:#59636e;font-size:12px}.zoom-control input{width:112px;accent-color:var(--gold);direction:ltr}.zoom-control strong{min-width:44px;text-align:center;color:#323b44;font-variant-numeric:tabular-nums}.layer-control{display:flex;align-items:center;gap:6px;font-size:12px;color:#59636e}.layer-control select{border:1px solid #dfe3e7;background:#f8f9fa;border-radius:9px;padding:8px 9px;color:#303943;font-weight:700;max-width:150px}.stage.fullscreen{position:fixed;z-index:9999;inset:8px;width:auto;height:auto;min-height:0;border:1px solid #d8dce1;border-radius:14px;box-shadow:0 16px 80px #1119}@media(max-width:900px){.stage{height:60vh;min-height:480px}}
+@media(max-width:520px){.stage{height:62vh;min-height:450px}.zoom-control{gap:4px;padding:3px 5px}.zoom-control input{width:85px}.layer-control select{max-width:125px}}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr);min-height:0}.canvas-panel{order:0}.editor-panel{order:1}.stage{height:60vh;min-height:480px;max-height:820px}.editor-wrap{min-height:340px}.workspace{gap:10px}}
+@media(max-width:520px){.app{padding:8px;gap:8px}.top{padding:10px 12px;border-radius:12px}.mark{width:36px;height:36px}.brand h1{font-size:14px}.toolbar{padding:7px;gap:6px}.toolbar button{padding:8px 9px;font-size:11px}.speed{padding:3px 4px}.speed input{width:74px}.panel{border-radius:12px}.stage{height:64vh;min-height:480px;max-height:760px}.panel-head{padding:10px 11px}.editor{font-size:12px;padding:12px}.canvas-foot{font-size:10px}}
+
+.rename-field{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:10px;color:#687482}.rename-field input{border:1px solid #dfe4e8;border-radius:7px;padding:7px 8px;font-size:11px;direction:rtl;background:#fff;color:#26313c}.model-audit{margin:8px 10px;padding:8px 9px;border:1px solid #e8d9b7;border-radius:8px;background:#fffaf0;color:#72521c;font-size:10px;line-height:1.6}.model-audit.ok{border-color:#cce4d6;background:#f3fbf6;color:#286243}
+
+
+.draw-tools{max-width:100%;}.draw-tool{min-width:54px;display:inline-flex;align-items:center;justify-content:center;gap:4px}.toolbar .draw-tool.active{background:#fff5de;border-color:#d8b76c;color:#674b18;box-shadow:inset 0 -2px 0 #c49a43}.draw-tool:focus-visible{outline:2px solid #c49a43;outline-offset:2px}
+.stage.tool-active canvas{cursor:crosshair}.tool-tip{position:absolute;top:10px;right:10px;z-index:2;padding:6px 9px;border:1px solid #dbe2e8;border-radius:7px;background:#ffffffdf;color:#536171;font-size:10px;pointer-events:none;backdrop-filter:blur(8px)}
+@media(max-width:700px){.draw-tools{width:100%;order:-1}.draw-tool{min-width:0;flex:1;padding-inline:5px!important}}
+
+/* LAM-E 0.7 — focused 2D drafting workspace */
+:root{--ink:#17212b;--muted:#728090;--gold:#c49a43;--gold2:#e8c979;--paper:#fbfcfd;--line:#e1e6eb;--panel:#fff;--red:#b83b42;--green:#24764f;--dark:#111a24}
+html,body{background:#e9edf2;color:#1c2733}
+.app{max-width:1720px;padding:12px 16px 16px;gap:10px}
+.top{position:relative;overflow:hidden;border-radius:13px;padding:13px 18px;background:linear-gradient(115deg,#101821 0%,#172330 68%,#202b36 100%);box-shadow:0 10px 28px #17233020}
+.top:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#c49a43 18%,#e8c979 50%,#c49a43 82%,transparent);opacity:.9}
+.mark{border-radius:11px;border-color:#9e7b37;color:#e8c979;background:#ffffff08;font-family:Georgia,serif;font-size:25px}
+.brand h1{letter-spacing:1.1px;font-size:16px}.brand p{letter-spacing:.1px;color:#b8c4d0}
+.version{background:#c49a4312;border-color:#a9843e;color:#edcd81;font-weight:800;letter-spacing:.4px}
+.toolbar{align-items:flex-end;gap:8px;padding:9px 10px;background:#fff;border-color:#dce2e8;border-radius:13px;box-shadow:0 4px 14px #1523310b}
+.tool-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.tool-group-label{width:100%;font-size:9px;line-height:1;color:#8994a0;font-weight:800;letter-spacing:.55px;margin:0 0 2px 2px}
+.toolbar button{border-radius:8px;padding:8px 10px;font-size:11px;min-height:34px}
+.toolbar button.primary{background:#18232e;box-shadow:0 2px 0 #0c131b}
+.toolbar button.primary:hover{background:#263647}
+.toolbar button.gold{background:#c39a45;color:#141b22}
+.toolbar button.soft{background:#f1f4f7;border:1px solid #e4e9ee;color:#394755}
+.toolbar button.soft:hover{background:#e8edf2;border-color:#d3dbe3}
+.toolbar button.snap-active{background:#fff7e5;border-color:#e6cc8b;color:#72551c}
+.toolbar .divider{height:39px;background:#e5e9ed;margin:0 1px}
+.sample-picker,.layer-control{font-size:10px;color:#667380;gap:4px}
+.sample-picker select,.layer-control select{background:#f8fafb;border:1px solid #dfe5ea;border-radius:8px;padding:7px;font-size:10px;max-width:135px}
+.zoom-control{padding:3px 7px;border:1px solid #e3e8ed;background:#f8fafb;border-radius:8px;font-size:10px;gap:5px}
+.zoom-control input{width:80px}.zoom-control strong{min-width:37px}
+.speed-mini{font-size:9px;align-self:center;gap:5px;white-space:nowrap;padding:0 5px}.speed-mini input{width:56px}
+.workspace{grid-template-columns:minmax(0,1.65fr) minmax(330px,.75fr);gap:10px;min-height:700px}
+.panel{border:1px solid #dce2e8;border-radius:13px;box-shadow:0 6px 18px #1723300a}
+.panel-head{padding:12px 15px;border-bottom:1px solid #e9edf1;background:linear-gradient(180deg,#fff,#fbfcfd)}
+.panel-head h2{font-size:13px;letter-spacing:.1px}.sub{font-size:10px;color:#85919d}
+.live-indicator{display:inline-block;vertical-align:middle;margin-inline-start:7px;font-size:8px;letter-spacing:.7px;color:#34835d;background:#eaf6ef;border:1px solid #d0e9d9;padding:3px 6px;border-radius:20px}
+.pill{background:#f1f4f7;color:#576575;border:1px solid #e7ebef;font-size:9px;padding:4px 7px}
+.stage{background:#f8fafc;height:clamp(600px,76vh,1000px);min-height:600px}
+.stage canvas{cursor:crosshair}
+.canvas-foot{padding:8px 12px;background:#fbfcfd;color:#687583;border-top:1px solid #e7ebef;font-size:10px;min-height:40px}
+.statusbar{gap:12px}.statusbar>span{white-space:nowrap}
+.command-search{padding:8px 10px;background:#fbfcfd}.command-search input{background:#f7f9fb;border-color:#e1e6eb;padding:8px 10px}
+.selection-card{margin:0 9px 7px;padding:9px 10px;border:1px solid #e5e9ed;border-radius:9px;background:#f9fbfc;display:grid;grid-template-columns:minmax(100px,.65fr) minmax(0,1.35fr);gap:8px;align-items:center}
+.selection-card-head{display:flex;flex-direction:column;gap:4px;min-width:0}.selection-card-head span{font-size:9px;color:#8994a0}.selection-card-head strong{font-size:11px;color:#273646;overflow-wrap:anywhere}
+.selection-card-data{font-size:10px;line-height:1.55;color:#667482;direction:rtl;overflow-wrap:anywhere}
+.command-list{max-height:180px;background:#fff;padding:7px 9px;gap:5px}
+.command{padding:6px 8px;border:1px solid #edf0f3;border-radius:7px;cursor:pointer;transition:background .12s,border-color .12s}
+.command:hover{background:#f7f9fb;border-color:#dce3e9}
+.command.selected{background:#fff7e5;border-color:#dfc27d;color:#59451f}
+.command .num{font-size:9px}.command .tick{font-size:10px}
+.editor-panel{min-height:700px}.editor-wrap{background:#111b26;min-height:420px}
+.editor-top{background:#172331;color:#b4c0cc;border-bottom:1px solid #263443;padding:9px 12px;font-size:10px}
+.editor{background:linear-gradient(90deg,#162331 0,#162331 46px,#111b26 46px);color:#e6edf4;padding:18px 16px;font-size:13px;line-height:1.95;caret-color:#e8c979;tab-size:4}
+.editor:focus{box-shadow:inset 0 0 0 1px #43566a}
+.footer-hint{background:#f8fafb;color:#667483;border-top:1px solid #e5e9ed;font-size:10px;padding:10px 13px}
+.error{margin:8px 10px}
+.progress{background:#edf1f4}.progress span{background:linear-gradient(90deg,#b88932,#e2c477)}
+@media(max-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) minmax(300px,.7fr)}.toolbar{align-items:center}.tool-group-label{display:none}}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr);min-height:0}.canvas-panel{order:0}.editor-panel{order:1}.stage{height:64vh;min-height:500px;max-height:850px}.editor-panel{min-height:500px}.editor-wrap{min-height:360px}}
+@media(max-width:520px){.app{padding:7px;gap:7px}.top{padding:10px 11px}.brand h1{font-size:13px}.brand p{font-size:9px}.version{font-size:9px;padding:4px 7px}.toolbar{padding:7px;gap:7px;align-items:center}.tool-group{gap:4px}.tool-group-label{display:block;font-size:8px}.toolbar button{padding:7px 8px;font-size:10px;min-height:32px}.toolbar .divider{display:none}.sample-picker select,.layer-control select{max-width:116px}.zoom-control input{width:62px}.speed-mini{display:none}.stage{height:60vh;min-height:470px}.panel-head{padding:10px 11px}.selection-card{grid-template-columns:1fr;gap:5px}.command-list{max-height:145px}.editor{font-size:12px;padding:13px}.canvas-foot{align-items:flex-start;flex-wrap:wrap}.statusbar{gap:8px;flex-wrap:wrap}}
+
+
+
+/* LAM-E 0.8 — desktop-first engineering workspace, still responsive to touch */
+:root{--ui-bg:#e8edf2;--ui-panel:#fdfefe;--ui-border:#d9e0e7;--ui-text:#263442;--ui-muted:#82909d;--ui-accent:#c49a43;--ui-accent-soft:#fbf4e4;--ui-dark:#111c28;--ui-shadow:0 8px 28px rgba(23,38,52,.07)}
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden;background:var(--ui-bg)}
+body{overscroll-behavior:none}
+.app{width:100%;height:100dvh;min-height:660px;max-width:none;margin:0;padding:9px 11px 10px;gap:8px;overflow:hidden}
+.top{min-height:56px;flex:0 0 56px;border-radius:11px;padding:8px 16px;box-shadow:0 4px 14px #15233116}
+.brand{gap:10px}.mark{width:38px;height:38px}.brand h1{font-size:14px}.brand p{font-size:10px}
+.header-actions{display:flex;align-items:center;gap:8px}.header-action{background:#ffffff0b;border:1px solid #ffffff20;color:#dbe3eb;border-radius:8px;padding:7px 10px;font-size:10px;min-height:32px}.header-action:hover{background:#ffffff18}.version{font-size:9px}
+.toolbar{flex:0 0 auto;min-height:60px;max-height:none;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;align-items:center;gap:7px;padding:7px 9px;border-radius:10px;scrollbar-width:thin;box-shadow:0 3px 10px #15233108}
+.toolbar::-webkit-scrollbar{height:5px}.toolbar::-webkit-scrollbar-thumb{background:#cbd3dc;border-radius:9px}
+.tool-group{height:100%;flex-wrap:nowrap;align-items:center;gap:4px;flex:0 0 auto}.tool-group-label{width:auto;display:block;font-size:8px;white-space:nowrap;margin:0 4px 0 0;letter-spacing:.35px}
+.toolbar button{min-height:36px;padding:7px 9px;font-size:10px;white-space:nowrap;border-radius:7px}.toolbar .divider{height:34px;flex:0 0 1px}.draw-tools{max-width:none}.draw-tool{min-width:48px}.zoom-control{white-space:nowrap}.zoom-control input{width:62px}.speed-mini{display:none}
+.workspace{display:grid;direction:ltr;grid-template-columns:minmax(255px,310px) minmax(430px,1fr) minmax(240px,290px);grid-template-areas:"editor canvas inspector";gap:8px;min-height:0;height:auto;flex:1;overflow:hidden}.workspace>.panel{direction:rtl}
+.panel{min-height:0;border:1px solid var(--ui-border);border-radius:10px;box-shadow:var(--ui-shadow)}
+.panel-head{min-height:48px;padding:8px 11px;gap:8px}.panel-head h2{font-size:11px}.panel-head .sub{font-size:9px}
+.editor-panel{grid-area:editor;min-height:0;height:100%}.editor-panel .panel-head{background:#f6f8fa}.editor-top{min-height:34px;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 9px;font-size:9px}.editor-wrap{min-height:0;height:0;flex:1}.editor{font-size:12px;padding:13px 12px;line-height:1.8}.footer-hint{font-size:9px;padding:8px 10px;line-height:1.5}
+.canvas-panel{grid-area:canvas;min-width:0;height:100%;min-height:0}.canvas-panel>.panel-head{flex:0 0 auto}.stage{flex:1;min-height:220px;height:auto;max-height:none;background:#f7f9fb}.stage canvas{cursor:crosshair;touch-action:none}.canvas-foot{flex:0 0 auto;min-height:34px;padding:6px 9px;gap:6px;font-size:9px}.statusbar{gap:8px}.statusbar>span{white-space:nowrap}.scaleReadout{font-size:8px}.progress{flex:0 0 3px}
+.inspector-panel{grid-area:inspector;display:flex;flex-direction:column;min-height:0;overflow:hidden}.inspector-head{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;border-bottom:1px solid #e8edf1;background:#f7f9fb}.inspector-head strong{font-size:10px;letter-spacing:.4px}.inspector-head span{font-size:8px;color:#8a96a2}.inspector-section{padding:9px 9px 8px;border-bottom:1px solid #edf0f3;min-height:0}.inspector-section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:9px;font-weight:800;color:#526170}.inspector-section-title small{font-size:8px;color:#97a1ab;font-weight:600}.layer-stack{display:flex;flex-direction:column;gap:3px}.layer-row{display:flex;align-items:center;gap:7px;width:100%;text-align:right;padding:6px 7px;min-height:31px;background:transparent;color:#526170;border:1px solid transparent;border-radius:6px;font-size:9px;font-weight:600}.layer-row:hover{background:#f4f7f9}.layer-row.active{background:#fff7e7;border-color:#ead8ac;color:#6b511e}.layer-dot{width:8px;height:8px;border-radius:2px;flex:0 0 8px;background:#8897a5}.layer-row[data-layer-key="ground"] .layer-dot{background:#c49a43}.layer-row[data-layer-key="floor1"] .layer-dot{background:#4385b6}.layer-row[data-layer-key="floor2"] .layer-dot{background:#38977d}.layer-row[data-layer-key="floor3"] .layer-dot{background:#9a76b4}.layer-row[data-layer-key="elevation"] .layer-dot{background:#d17a55}.layer-row .layer-count{margin-right:auto;color:#a0aab3;font-size:8px;font-variant-numeric:tabular-nums}.selection-card{margin:0;padding:0;border:0;border-radius:0;background:transparent;display:flex;flex-direction:column;gap:5px;align-items:stretch}.selection-card-head{gap:3px}.selection-card-head span{font-size:8px}.selection-card-head strong{font-size:10px}.selection-card-data{background:#f5f7f9;border:1px solid #e7ebef;border-radius:6px;padding:7px;font-size:9px;line-height:1.65;min-height:46px}.command-search{padding:7px 9px;border:0;background:#fff}.command-search input{border:1px solid #e0e6eb;border-radius:6px;padding:7px 8px;font-size:9px}.command-list{flex:1;min-height:90px;max-height:none;border-top:1px solid #edf0f3;overflow:auto;padding:6px 7px;gap:3px}.command{font-size:9px;padding:6px 6px;gap:6px}.command .num{min-width:19px}.command .tick{font-size:9px}
+.tool-tip{top:10px;right:10px;border:1px solid #d9e1e8;background:#fffffff2;color:#405262;box-shadow:0 2px 8px #17233010;font-size:9px;padding:6px 9px;border-radius:6px}
+.stage.fullscreen{z-index:10000;inset:7px;border-radius:10px}.stage.fullscreen canvas{cursor:crosshair}
+body.hide-code .workspace{grid-template-columns:minmax(0,1fr) minmax(240px,290px);grid-template-areas:"canvas inspector"}
+body.hide-inspector .workspace{grid-template-columns:minmax(255px,310px) minmax(0,1fr);grid-template-areas:"editor canvas"}
+body.hide-code.hide-inspector .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"canvas"}
+body.hide-code .editor-panel,body.hide-inspector .inspector-panel{display:none}
+.toggle-active{background:#fff6e3!important;border-color:#e4cc94!important;color:#684f20!important}
+.snap-marker{filter:drop-shadow(0 1px 1px #fff)}
+#emptyNote{font-size:12px}#emptyNote strong{font-size:14px}
+@media(max-width:1120px){
+ .app{padding:7px;gap:7px}.top{min-height:50px;flex-basis:50px}.workspace{grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"canvas inspector" "editor editor";grid-template-rows:minmax(340px,1fr) minmax(190px,30%);}
+ .editor-panel{min-height:180px}.editor-wrap{min-height:130px}.editor-panel .footer-hint{display:none}.inspector-panel{min-height:0}.inspector-panel .layer-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.inspector-panel .selection-card-data{max-height:42px;overflow:auto}.stage{min-height:260px}.command-list{max-height:none}.toolbar .tool-group-label{display:none}
+ body.hide-code .workspace{grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"canvas inspector"}body.hide-inspector .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"canvas" "editor"}body.hide-code.hide-inspector .workspace{grid-template-areas:"canvas"}
+}
+
+@media(max-width:1120px) and (max-height:620px){
+ html,body{height:auto;min-height:100%;overflow:auto}.app{height:auto;min-height:100dvh;overflow:visible}.workspace{flex:0 0 auto;grid-template-rows:minmax(320px,60vh) 230px}.stage{min-height:280px}.editor-panel{min-height:230px}.editor-wrap{min-height:150px}
+}
+
+@media(max-width:760px){
+ html,body{height:auto;min-height:100%;overflow:auto}.app{height:auto;min-height:100dvh;padding:6px;overflow:visible}.top{position:sticky;top:0;z-index:40;flex-basis:auto;min-height:48px;padding:7px 9px}.brand h1{font-size:11px}.brand p{font-size:8px}.mark{width:32px;height:32px;font-size:19px}.header-action{padding:6px 7px;font-size:9px}.version{display:none}
+ .toolbar{position:sticky;top:54px;z-index:35;min-height:48px;max-height:76px;padding:5px 6px;gap:6px}.tool-group{gap:3px}.toolbar button{min-height:36px;padding:7px 8px;font-size:10px}.draw-tool{min-width:44px}.toolbar .divider{height:27px}.zoom-control input{width:50px}.sample-picker select,.layer-control select{max-width:110px}
+ .workspace{display:flex;flex-direction:column;gap:7px;overflow:visible;min-height:0;flex:1}.canvas-panel{order:0;height:auto;min-height:550px}.stage{height:58vh;min-height:380px;max-height:620px;flex:none}.canvas-foot{flex-wrap:wrap;align-items:flex-start}.statusbar{flex-wrap:wrap}.inspector-panel{order:1;min-height:280px;max-height:440px}.inspector-section.layers{padding:7px}.layer-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.selection-card-data{font-size:10px}.command-list{max-height:170px;flex:0 1 170px}.editor-panel{order:2;min-height:400px}.editor-wrap{height:340px;flex:none}.editor{min-height:340px}.editor-panel .footer-hint{display:block}
+ body.hide-code .editor-panel,body.hide-inspector .inspector-panel{display:none}
+ body.hide-code .workspace,body.hide-inspector .workspace,body.hide-code.hide-inspector .workspace{display:flex;flex-direction:column}
+}
+@media(max-width:420px){.brand p{display:none}.header-actions{gap:4px}.header-action{font-size:8px;padding:5px 6px}.toolbar .tool-group:nth-of-type(4){display:none}.canvas-panel{min-height:500px}.stage{height:55vh;min-height:340px}.canvas-foot .legend{display:none}.layer-stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body data-mode="2d">
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="mark">L</div><div><h1>LAMRABTI ENGINEERING</h1><p>منصة رسم هندسي ثنائي الأبعاد · دقة CAD · التقاط تلقائي · قياسات</p></div></div>
+    <div class="header-actions">
+      <button class="header-action" id="toggleCodeBtn" type="button" title="إظهار أو إخفاء محرر اللغة">{ } الكود</button>
+      <button class="header-action" id="toggleInspectorBtn" type="button" title="إظهار أو إخفاء الخصائص والطبقات">☷ الخصائص</button>
+      <span class="version">LAM-E · 0.8.1 · 2D</span>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="أدوات الرسم">
+    <div class="tool-group draw-tools"><span class="tool-group-label">إنشاء 2D</span>
+      <button class="soft draw-tool active" type="button" data-draw-tool="select" aria-pressed="true" title="تحديد عنصر وتحريك اللوحة">↖ تحديد</button>
+      <button class="soft draw-tool" type="button" data-draw-tool="line" aria-pressed="false" title="ارسم خطاً بنقطتين">╱ خط</button>
+      <button class="soft draw-tool" type="button" data-draw-tool="wall" aria-pressed="false" title="ارسم جداراً بسماكة افتراضية">▰ جدار</button>
+      <button class="soft draw-tool" type="button" data-draw-tool="rect" aria-pressed="false" title="ارسم مستطيلاً بنقطتين">□ مستطيل</button>
+      <button class="soft draw-tool" type="button" data-draw-tool="circle" aria-pressed="false" title="اختر المركز ثم نصف القطر">○ دائرة</button>
+      <button class="soft draw-tool" type="button" data-draw-tool="dimension" aria-pressed="false" title="أضف قياساً بين نقطتين">↔ قياس</button>
+      <button class="soft" id="orthoBtn" type="button" aria-pressed="false" title="تقييد الرسم أفقياً أو رأسياً">ORTHO</button>
+      <button class="soft draw-tool" type="button" data-draw-tool="door" aria-pressed="false" title="أضف رمز باب بين نقطتين">⌑ باب</button>
+      <button class="soft draw-tool" type="button" data-draw-tool="window" aria-pressed="false" title="أضف رمز نافذة بين نقطتين">▥ نافذة</button>
+    </div>
+    <span class="divider"></span>
+    <div class="tool-group"><span class="tool-group-label">تنفيذ</span>
+      <button class="primary" id="runBtn" type="button">▶ رسم المخطط</button>
+      <button class="soft" id="checkBtn" type="button">✓ فحص الكود</button>
+      <button class="soft compact" id="stepBtn" type="button" title="تنفيذ خطوة واحدة">خطوة</button>
+      <button class="soft compact" id="pauseBtn" type="button" disabled>إيقاف</button>
+      <button class="soft compact" id="resetBtn" type="button">إعادة</button>
+    </div>
+    <span class="divider"></span>
+    <div class="tool-group"><span class="tool-group-label">ملف</span>
+      <button class="soft" id="openBtn" type="button">فتح .lam</button>
+      <button class="soft" id="saveBtn" type="button">حفظ الكود</button>
+      <button class="gold" id="svgBtn" type="button" disabled>تصدير SVG</button>
+      <input id="openFile" type="file" accept=".lam,text/plain" hidden>
+    </div>
+    <span class="divider"></span>
+    <div class="tool-group"><span class="tool-group-label">المخططات والطبقات</span>
+      <label class="sample-picker">قالب <select id="exampleChoice" aria-label="اختيار مثال"><option value="bridge">جسر — مسقط عام</option><option value="bridge-section">جسر — مقطع عرضي</option><option value="house">منزل صغير</option><option value="house4">منزل — أربعة طوابق</option></select></label>
+      <button class="soft" id="loadExampleBtn" type="button">تحميل</button>
+      <label class="layer-control">الطبقة <select id="layerFilter" aria-label="اختيار طبقة الرسم"><option value="all">كل المخططات</option><option value="ground">الأرضي</option><option value="floor1">الطابق الأول</option><option value="floor2">الطابق الثاني</option><option value="floor3">الطابق الثالث</option><option value="elevation">الواجهة</option></select></label>
+    </div>
+    <span class="divider"></span>
+    <div class="tool-group view-tools"><span class="tool-group-label">العرض</span>
+      <button class="soft view-btn" id="zoomOutBtn" type="button" title="تصغير">−</button>
+      <button class="soft view-btn" id="zoomInBtn" type="button" title="تكبير">+</button>
+      <label class="zoom-control"><span>تكبير</span><input id="zoomSlider" type="range" min="0" max="100" step="1" value="50" aria-label="مستوى التكبير"><strong id="zoomValue">100%</strong></label>
+      <button class="soft" id="fitBtn" type="button">ملاءمة</button>
+      <button class="soft" id="gridBtn" type="button" aria-pressed="true">الشبكة</button>
+      <button class="soft snap-active" id="snapBtn" type="button" aria-pressed="true" title="التقاط تلقائي للنهايات والمنتصف ومراكز الدوائر والشبكة">OSNAP + GRID</button>
+      <button class="soft" id="fullscreenBtn" type="button">ملء الشاشة</button>
+    </div>
+    <label class="speed speed-mini">سرعة المعاينة <input id="speed" type="range" min="0.5" max="8" step="0.5" value="3"><strong id="speedValue">3×</strong></label>
+  </nav>
+
+  <main class="workspace" id="workspace">
+    <section class="panel editor-panel" id="editorPanel">
+      <div class="panel-head"><div><h2>محرر LAM</h2><div class="sub">لغة الرسم الهندسي · أبعاد ووحدات</div></div><span class="pill">UTF-8 · .lam</span></div>
+      <div class="editor-top"><span id="fileLabel">examples / bridge-viaduct-concept-2d.lam</span><span>Ctrl + Enter</span></div>
+      <div class="editor-wrap"><textarea class="editor" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="محرر كود LAM"></textarea></div>
+      <div class="error" id="errorBox" role="alert"></div>
+      <div class="footer-hint">ارسم بالأوامر العربية أو استخدم أدوات الرسم المباشر. الحفظ ينتج ملف .lam قابل للتعديل.</div>
+    </section>
+
+    <section class="panel canvas-panel" id="canvasPanel">
+      <div class="panel-head"><div><h2>مساحة التصميم <span class="live-indicator">● CANVAS</span></h2><div class="sub" id="drawingSubtitle">مساحة رسم هندسي دقيقة · وحدات وقياسات حقيقية</div></div><div class="canvas-head-meta"><span class="pill" id="unitPill">الوحدة: متر</span><span class="pill" id="countPill">0 عنصر</span></div></div>
+      <div class="stage" id="stage">
+        <canvas id="drawing" aria-label="مساحة الرسم الهندسي"></canvas>
+        <div class="tool-tip" id="toolTip">وضع التحديد · اسحب لتحريك اللوحة</div>
+        <button id="exitStageFullscreenBtn" type="button" style="display:none;position:absolute;top:12px;left:12px;z-index:5;background:#171d25;color:#fff;box-shadow:0 3px 12px #0003">إنهاء ملء الشاشة ✕</button>
+        <div class="empty-note" id="emptyNote"><div><strong>مساحة التصميم جاهزة</strong>اكتب الأوامر أو اختر أداة وابدأ الرسم</div></div>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="canvas-foot"><div class="statusbar"><span><i class="dot" id="statusDot"></i><span id="statusText">بانتظار الأوامر</span></span><span id="cursorCoords">X: — · Y: —</span><span id="selectionInfo">حدد عنصراً لعرض بياناته</span></div><span class="legend" id="scaleReadout">المقياس: — · عجلة الفأرة أو إصبعان للتكبير · اسحب لتحريك اللوحة</span></div>
+    </section>
+
+    <aside class="panel inspector-panel" id="inspectorPanel">
+      <div class="inspector-head"><strong>لوحة الخصائص</strong><span>PROPERTIES / LAYERS</span></div>
+      <section class="inspector-section layers">
+        <div class="inspector-section-title">طبقات المشروع <small>اختر طبقة للتركيز</small></div>
+        <div class="layer-stack">
+          <button class="layer-row active" type="button" data-layer-key="all"><i class="layer-dot"></i>كل المخطط <span class="layer-count" data-count-for="all">—</span></button>
+          <button class="layer-row" type="button" data-layer-key="ground"><i class="layer-dot"></i>الأرضي <span class="layer-count" data-count-for="ground">—</span></button>
+          <button class="layer-row" type="button" data-layer-key="floor1"><i class="layer-dot"></i>الطابق الأول <span class="layer-count" data-count-for="floor1">—</span></button>
+          <button class="layer-row" type="button" data-layer-key="floor2"><i class="layer-dot"></i>الطابق الثاني <span class="layer-count" data-count-for="floor2">—</span></button>
+          <button class="layer-row" type="button" data-layer-key="floor3"><i class="layer-dot"></i>الطابق الثالث <span class="layer-count" data-count-for="floor3">—</span></button>
+          <button class="layer-row" type="button" data-layer-key="elevation"><i class="layer-dot"></i>الواجهة <span class="layer-count" data-count-for="elevation">—</span></button>
+        </div>
+      </section>
+      <section class="inspector-section">
+        <div class="inspector-section-title">العنصر المحدد <small>SELECTION</small></div>
+        <div class="selection-card" id="selectionCard"><div class="selection-card-head"><span>الاسم / النوع</span><strong id="selectedItemName">لم يتم التحديد</strong></div><div class="selection-card-data" id="selectedItemData">حدد عنصراً من اللوحة أو القائمة لعرض القياسات والخصائص.</div></div>
+      </section>
+      <div class="inspector-section-title" style="padding:8px 9px 0;margin:0">عناصر الرسم <small id="entityCountLabel">ENTITY LIST</small></div>
+      <div class="command-search"><input id="commandSearch" type="search" placeholder="ابحث عن عنصر…" aria-label="بحث في عناصر الرسم"></div>
+      <div class="command-list" id="commandList"><div class="legend">ستظهر العناصر بعد تحميل المخطط.</div></div>
+    </aside>
+  </main>
+
+</div>
+<script>
+(() => {
+  const houseExample = `// مخطط منزل تجريبي — الأبعاد بالمتر
+وحدات = متر
+شبكة = 0.5
+
+// الجدران الخارجية
+خط "الجدار السفلي" من (0, 0) إلى (8, 0) سماكة 0.18 لون "أسود"
+خط "الجدار الأيمن" من (8, 0) إلى (8, 6) سماكة 0.18 لون "أسود"
+خط "الجدار العلوي" من (8, 6) إلى (0, 6) سماكة 0.18 لون "أسود"
+خط "الجدار الأيسر" من (0, 6) إلى (0, 0) سماكة 0.18 لون "أسود"
+
+// تقسيم داخلي أولي
+خط "فاصل الغرف" من (4.5, 0.2) إلى (4.5, 5.8) سماكة 0.12 لون "رمادي"
+خط "تقسيم غرفة النوم" من (0.2, 2.7) إلى (4.5, 2.7) سماكة 0.10 لون "رمادي"
+
+// عناصر توضيحية
+مستطيل "منطقة غرفة النوم" عند (0.35, 0.45) طول 3.7 عرض 1.9 سماكة 0.045 لون "أزرق"
+دائرة "طاولة الصالون" مركز (6.2, 3.6) نصف_قطر 0.55 سماكة 0.05 لون "ذهبي"
+اكتب "غرفة النوم" عند (1.2, 1.4)
+اكتب "الصالون" عند (5.5, 2.0)
+
+// القياسات الرئيسية
+باب "الباب الرئيسي" من (3, 0) إلى (4, 0) اتجاه "داخل"
+نافذة "نافذة الواجهة" من (5.2, 6) إلى (6.8, 6)
+قياس "واجهة المنزل" من (0, 0) إلى (8, 0)
+قياس "عمق المنزل" من (0, 0) إلى (0, 6)
+نقطة "نقطة الأصل" عند (0, 0) لون "أحمر"`;
+  const bridgeExample = `// LAM-E | مخطط تعليمي لجسر ركائزي طويل — وحدات المتر
+// مرجع سياقي: جسر دانيانغ-كونشان في الصين طوله نحو 164 كم وفق Guinness World Records.
+// هذا ملف تدريبي افتراضي بطول 1.2 كم، وليس مخططاً تنفيذياً أو نسخة مطابقة لذلك الجسر.
+وحدات = متر
+شبكة = 20
+
+اكتب "LAM-E | جسر ركائزي طويل — نموذج تعليمي 1.2 km" عند (600, 175)
+اكتب "المسقط الأفقي | PLAN VIEW" عند (600, 135)
+
+// حدود سطح الجسر — عرض افتراضي 28 m وطول المقطع 1200 m
+خط "حافة السطح الجنوبية" من (0, 0) إلى (1200, 0) سماكة 0.65 لون "أسود"
+خط "حافة السطح الشمالية" من (0, 28) إلى (1200, 28) سماكة 0.65 لون "أسود"
+خط "نهاية الجسر الأولى" من (0, 0) إلى (0, 28) سماكة 0.8 لون "ذهبي"
+خط "نهاية الجسر الثانية" من (1200, 0) إلى (1200, 28) سماكة 0.8 لون "ذهبي"
+
+// ممرات الصيانة على الجانبين
+خط "حد ممر الصيانة الجنوبي" من (0, 3) إلى (1200, 3) سماكة 0.16 لون "رمادي"
+خط "حد ممر الصيانة الشمالي" من (0, 25) إلى (1200, 25) سماكة 0.16 لون "رمادي"
+
+// مساران حديديان؛ المسافة بين محوري المسارين 10 m، ومقياس السكة 1.435 m
+خط "السكة 1 الخارجية" من (0, 8.2825) إلى (1200, 8.2825) سماكة 0.13 لون "أزرق"
+خط "السكة 1 الداخلية" من (0, 9.7175) إلى (1200, 9.7175) سماكة 0.13 لون "أزرق"
+خط "السكة 2 الداخلية" من (0, 18.2825) إلى (1200, 18.2825) سماكة 0.13 لون "أزرق"
+خط "السكة 2 الخارجية" من (0, 19.7175) إلى (1200, 19.7175) سماكة 0.13 لون "أزرق"
+خط "محور سطح الجسر" من (0, 14) إلى (1200, 14) سماكة 0.06 لون "بنفسجي"
+
+// ركائز وسيطة افتراضية كل 40 m: عارضة عرضية وعمودان في المسقط
+خط "عارضة الركيزة 01" من (40, 1) إلى (40, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 01 أ" مركز (40, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 01 ب" مركز (40, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 02" من (80, 1) إلى (80, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 02 أ" مركز (80, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 02 ب" مركز (80, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 03" من (120, 1) إلى (120, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 03 أ" مركز (120, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 03 ب" مركز (120, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 04" من (160, 1) إلى (160, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 04 أ" مركز (160, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 04 ب" مركز (160, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 05" من (200, 1) إلى (200, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 05 أ" مركز (200, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 05 ب" مركز (200, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 06" من (240, 1) إلى (240, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 06 أ" مركز (240, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 06 ب" مركز (240, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 07" من (280, 1) إلى (280, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 07 أ" مركز (280, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 07 ب" مركز (280, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 08" من (320, 1) إلى (320, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 08 أ" مركز (320, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 08 ب" مركز (320, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 09" من (360, 1) إلى (360, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 09 أ" مركز (360, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 09 ب" مركز (360, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 10" من (400, 1) إلى (400, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 10 أ" مركز (400, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 10 ب" مركز (400, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 11" من (440, 1) إلى (440, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 11 أ" مركز (440, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 11 ب" مركز (440, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 12" من (480, 1) إلى (480, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 12 أ" مركز (480, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 12 ب" مركز (480, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 13" من (520, 1) إلى (520, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 13 أ" مركز (520, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 13 ب" مركز (520, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 14" من (560, 1) إلى (560, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 14 أ" مركز (560, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 14 ب" مركز (560, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 15" من (600, 1) إلى (600, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 15 أ" مركز (600, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 15 ب" مركز (600, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 16" من (640, 1) إلى (640, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 16 أ" مركز (640, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 16 ب" مركز (640, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 17" من (680, 1) إلى (680, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 17 أ" مركز (680, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 17 ب" مركز (680, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 18" من (720, 1) إلى (720, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 18 أ" مركز (720, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 18 ب" مركز (720, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 19" من (760, 1) إلى (760, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 19 أ" مركز (760, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 19 ب" مركز (760, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 20" من (800, 1) إلى (800, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 20 أ" مركز (800, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 20 ب" مركز (800, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 21" من (840, 1) إلى (840, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 21 أ" مركز (840, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 21 ب" مركز (840, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 22" من (880, 1) إلى (880, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 22 أ" مركز (880, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 22 ب" مركز (880, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 23" من (920, 1) إلى (920, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 23 أ" مركز (920, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 23 ب" مركز (920, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 24" من (960, 1) إلى (960, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 24 أ" مركز (960, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 24 ب" مركز (960, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 25" من (1000, 1) إلى (1000, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 25 أ" مركز (1000, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 25 ب" مركز (1000, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 26" من (1040, 1) إلى (1040, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 26 أ" مركز (1040, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 26 ب" مركز (1040, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 27" من (1080, 1) إلى (1080, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 27 أ" مركز (1080, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 27 ب" مركز (1080, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 28" من (1120, 1) إلى (1120, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 28 أ" مركز (1120, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 28 ب" مركز (1120, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+خط "عارضة الركيزة 29" من (1160, 1) إلى (1160, 27) سماكة 0.48 لون "رمادي"
+دائرة "عمود الركيزة 29 أ" مركز (1160, 7.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+دائرة "عمود الركيزة 29 ب" مركز (1160, 20.5) نصف_قطر 1.15 سماكة 0.35 لون "ذهبي"
+
+// قياسات هندسية مع إزاحة صريحة لمنع تداخل خطوط القياس
+قياس "الطول الكلي للمقطع 1200 m" من (0, 0) إلى (1200, 0) إزاحة 50
+قياس "عرض السطح 28 m" من (1200, 0) إلى (1200, 28) إزاحة -60
+قياس "البحر النموذجي بين الركائز 40 m" من (40, 60) إلى (80, 60) إزاحة 30
+
+// الواجهة الجانبية — تمثيل تعليمي لمنسوب السطح والركائز
+اكتب "الواجهة الجانبية | SIDE ELEVATION — SCHEMATIC" عند (600, -125)
+خط "حافة سطح الجسر في الواجهة" من (0, -54) إلى (1200, -54) سماكة 0.75 لون "أسود"
+خط "أسفل بلاطة الجسر في الواجهة" من (0, -56) إلى (1200, -56) سماكة 0.28 لون "رمادي"
+خط "خط الأرض أو الماء المرجعي" من (0, -82) إلى (1200, -82) سماكة 0.22 لون "أزرق"
+خط "ركيزة الواجهة 01" من (40, -56) إلى (40, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 01" عند (37, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 02" من (80, -56) إلى (80, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 02" عند (77, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 03" من (120, -56) إلى (120, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 03" عند (117, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 04" من (160, -56) إلى (160, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 04" عند (157, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 05" من (200, -56) إلى (200, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 05" عند (197, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 06" من (240, -56) إلى (240, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 06" عند (237, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 07" من (280, -56) إلى (280, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 07" عند (277, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 08" من (320, -56) إلى (320, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 08" عند (317, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 09" من (360, -56) إلى (360, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 09" عند (357, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 10" من (400, -56) إلى (400, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 10" عند (397, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 11" من (440, -56) إلى (440, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 11" عند (437, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 12" من (480, -56) إلى (480, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 12" عند (477, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 13" من (520, -56) إلى (520, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 13" عند (517, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 14" من (560, -56) إلى (560, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 14" عند (557, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 15" من (600, -56) إلى (600, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 15" عند (597, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 16" من (640, -56) إلى (640, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 16" عند (637, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 17" من (680, -56) إلى (680, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 17" عند (677, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 18" من (720, -56) إلى (720, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 18" عند (717, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 19" من (760, -56) إلى (760, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 19" عند (757, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 20" من (800, -56) إلى (800, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 20" عند (797, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 21" من (840, -56) إلى (840, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 21" عند (837, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 22" من (880, -56) إلى (880, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 22" عند (877, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 23" من (920, -56) إلى (920, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 23" عند (917, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 24" من (960, -56) إلى (960, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 24" عند (957, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 25" من (1000, -56) إلى (1000, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 25" عند (997, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 26" من (1040, -56) إلى (1040, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 26" عند (1037, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 27" من (1080, -56) إلى (1080, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 27" عند (1077, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 28" من (1120, -56) إلى (1120, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 28" عند (1117, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+خط "ركيزة الواجهة 29" من (1160, -56) إلى (1160, -82) سماكة 1.15 لون "رمادي"
+مستطيل "قاعدة افتراضية 29" عند (1157, -85) طول 6 عرض 3 سماكة 0.45 لون "ذهبي"
+
+قياس "ارتفاع تمثيلي للركيزة 26 m" من (1160, -56) إلى (1160, -82) إزاحة 18`;
+  const bridgeSectionExample = `// LAM-E | مقطع عرضي تعليمي لجسر ركائزي مزدوج المسار
+// أبعاد افتراضية لشرح طريقة الرسم فقط؛ لا تستخدم للتصميم أو التنفيذ.
+وحدات = متر
+شبكة = 1
+
+اكتب "مقطع عرضي نموذجي للجسر | BRIDGE CROSS SECTION" عند (14, 22)
+اكتب "عرض افتراضي 28 m · مساران حديديان · عارضة صندوقية رمزية" عند (14, 19)
+
+خط "سطح الجسر" من (0, 0) إلى (28, 0) سماكة 0.8 لون "أسود"
+مستطيل "بلاطة سطح الجسر" عند (0, -2) طول 28 عرض 2 سماكة 0.45 لون "رمادي"
+خط "حاجز الحماية الجنوبي" من (0.5, 0) إلى (0.5, 1.2) سماكة 0.18 لون "ذهبي"
+خط "حاجز الحماية الشمالي" من (27.5, 0) إلى (27.5, 1.2) سماكة 0.18 لون "ذهبي"
+خط "قمة الحاجز الجنوبي" من (0.5, 1.2) إلى (2.5, 1.2) سماكة 0.12 لون "ذهبي"
+خط "قمة الحاجز الشمالي" من (25.5, 1.2) إلى (27.5, 1.2) سماكة 0.12 لون "ذهبي"
+خط "حد الممر الجنوبي" من (3, 0) إلى (3, 0.25) سماكة 0.10 لون "رمادي"
+خط "حد الممر الشمالي" من (25, 0) إلى (25, 0.25) سماكة 0.10 لون "رمادي"
+
+مستطيل "قاعدة تثبيت المسار الأول" عند (7.5, 0) طول 3 عرض 0.18 سماكة 0.08 لون "أزرق"
+مستطيل "قاعدة تثبيت المسار الثاني" عند (17.5, 0) طول 3 عرض 0.18 سماكة 0.08 لون "أزرق"
+خط "قضيب المسار 1 الخارجي" من (8.2825, 0.18) إلى (8.2825, 0.48) سماكة 0.13 لون "أزرق"
+خط "قضيب المسار 1 الداخلي" من (9.7175, 0.18) إلى (9.7175, 0.48) سماكة 0.13 لون "أزرق"
+خط "قضيب المسار 2 الداخلي" من (18.2825, 0.18) إلى (18.2825, 0.48) سماكة 0.13 لون "أزرق"
+خط "قضيب المسار 2 الخارجي" من (19.7175, 0.18) إلى (19.7175, 0.48) سماكة 0.13 لون "أزرق"
+
+خط "جسم العارضة الأيسر" من (6, -2) إلى (6, -5.5) سماكة 0.42 لون "ذهبي"
+خط "جسم العارضة الأيمن" من (22, -2) إلى (22, -5.5) سماكة 0.42 لون "ذهبي"
+خط "قاع العارضة الصندوقية" من (6, -5.5) إلى (22, -5.5) سماكة 0.42 لون "ذهبي"
+خط "حاجز داخلي للعارضة" من (14, -2) إلى (14, -5.5) سماكة 0.22 لون "رمادي"
+
+مستطيل "محمل ارتكاز تمثيلي" عند (12, -6.1) طول 4 عرض 0.6 سماكة 0.12 لون "أحمر"
+مستطيل "عارضة رأس الركيزة" عند (10, -7.3) طول 8 عرض 1.2 سماكة 0.3 لون "رمادي"
+مستطيل "عمود الركيزة" عند (12.5, -14.3) طول 3 عرض 7 سماكة 0.35 لون "ذهبي"
+مستطيل "قاعدة تأسيس رمزية" عند (9, -15.8) طول 10 عرض 1.5 سماكة 0.35 لون "رمادي"
+
+اكتب "ممر صيانة" عند (1.8, 3.4)
+اكتب "مسار حديدي 1" عند (9, 4.5)
+اكتب "مسار حديدي 2" عند (19, 4.5)
+اكتب "عارضة صندوقية" عند (14, -4)
+اكتب "ركيزة تمثيلية" عند (14, -12)
+
+قياس "العرض الكلي 28 m" من (0, 0) إلى (28, 0) إزاحة 3.5
+قياس "المسافة بين محوري المسارين 10 m" من (9, 0.6) إلى (19, 0.6) إزاحة 1.4
+قياس "سماكة البلاطة 2 m" من (28, 0) إلى (28, -2) إزاحة -2.5
+قياس "عمق العارضة 3.5 m" من (22, -2) إلى (22, -5.5) إزاحة 3.2`;
+  const examples = {bridge: bridgeExample, 'bridge-section': bridgeSectionExample, house: houseExample};
+
+  const code = document.getElementById('code');
+  const canvas = document.getElementById('drawing');
+  const ctx = canvas.getContext('2d');
+  const stage = document.getElementById('stage');
+  const errorBox = document.getElementById('errorBox');
+  const emptyNote = document.getElementById('emptyNote');
+  const commandList = document.getElementById('commandList');
+  const commandSearch = document.getElementById('commandSearch');
+  const progressBar = document.getElementById('progressBar');
+  const statusText = document.getElementById('statusText');
+  const statusDot = document.getElementById('statusDot');
+  const speedInput = document.getElementById('speed');
+  const speedValue = document.getElementById('speedValue');
+  const runBtn = document.getElementById('runBtn');
+  const stepBtn = document.getElementById('stepBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const checkBtn = document.getElementById('checkBtn');
+  const svgBtn = document.getElementById('svgBtn');
+  const openBtn = document.getElementById('openBtn');
+  const saveBtn = document.getElementById('saveBtn');
+  const openFile = document.getElementById('openFile');
+  const exampleChoice = document.getElementById('exampleChoice');
+  const loadExampleBtn = document.getElementById('loadExampleBtn');
+  const zoomInBtn = document.getElementById('zoomInBtn');
+  const zoomOutBtn = document.getElementById('zoomOutBtn');
+  const fitBtn = document.getElementById('fitBtn');
+  const gridBtn = document.getElementById('gridBtn');
+  const scaleReadout = document.getElementById('scaleReadout');
+  const zoomSlider = document.getElementById('zoomSlider');
+  const zoomValue = document.getElementById('zoomValue');
+  const layerFilter = document.getElementById('layerFilter');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const exitStageFullscreenBtn = document.getElementById('exitStageFullscreenBtn');
+  const selectionInfo = document.getElementById('selectionInfo');
+  const snapBtn = document.getElementById('snapBtn');
+  const orthoBtn = document.getElementById('orthoBtn');
+  const selectedItemName = document.getElementById('selectedItemName');
+  const selectedItemData = document.getElementById('selectedItemData');
+  const toolTip = document.getElementById('toolTip');
+  const drawToolButtons = [...document.querySelectorAll('[data-draw-tool]')];
+  const canvasPanel = document.querySelector('.canvas-panel');
+  const toggleCodeBtn = document.getElementById('toggleCodeBtn');
+  const toggleInspectorBtn = document.getElementById('toggleInspectorBtn');
+  const layerRows = [...document.querySelectorAll('[data-layer-key]')];
+
+  code.value = bridgeExample;
+  let compiled = null;
+  let activeCommands = [];
+  let shown = [];
+  let fitScale = 1;
+  let labelPositions = new Map();
+  let selectedItem = null;
+  let nextIndex = 0;
+  let current = null;
+  let raf = null;
+  let paused = false;
+  let runAll = false;
+  let startedAt = 0;
+  let progress = 0;
+  let view = null;
+  let lastPointer = null;
+  let dirty = true;
+  let gridVisible = true;
+  let snapEnabled = true;
+  let orthoEnabled = false;
+  let activeTool = 'select';
+  let pendingPoint = null;
+  let pointerPan = null;
+  const activePointers = new Map();
+  let pinchGesture = null;
+  let hoverPoint = null;
+  let activeSnap = null;
+
+  function fitCanvas() {
+    const rect = stage.getBoundingClientRect();
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+    canvas.width = Math.max(1, Math.round(rect.width * dpr));
+    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (compiled) { setupView(); render(); syncZoomControl(); }
+  }
+
+  function commandBounds(commands) {
+    const xs=[], ys=[];
+    for(const c of commands){
+      if(['line','dimension','door','window'].includes(c.kind)){
+        xs.push(c.x1,c.x2); ys.push(c.y1,c.y2);
+        if(c.kind==='dimension'){
+          const dx=c.x2-c.x1,dy=c.y2-c.y1,len=Math.hypot(dx,dy)||1;
+          const nx=-dy/len,ny=dx/len,off=Number(c.offset??.8);
+          xs.push(c.x1+nx*off,c.x2+nx*off);ys.push(c.y1+ny*off,c.y2+ny*off);
+        }
+        if(c.kind==='door'){const r=Math.hypot(c.x2-c.x1,c.y2-c.y1);xs.push(c.x1-r,c.x1+r);ys.push(c.y1-r,c.y1+r);}
+      }else if(c.kind==='rect'){
+        xs.push(c.x,c.x+c.width);ys.push(c.y,c.y+c.height);
+      }else if(c.kind==='circle'){
+        xs.push(c.x-c.radius,c.x+c.radius);ys.push(c.y-c.radius,c.y+c.radius);
+      }else{xs.push(c.x);ys.push(c.y);}
+    }
+    if(!xs.length)return {min_x:-1,max_x:1,min_y:-1,max_y:1};
+    return {min_x:Math.min(...xs),max_x:Math.max(...xs),min_y:Math.min(...ys),max_y:Math.max(...ys)};
+  }
+
+  function boundsFor(commands) {
+    const b=commandBounds(commands);
+    const dx=Math.max(1,b.max_x-b.min_x),dy=Math.max(1,b.max_y-b.min_y);
+    const padX=dx*.08+.35,padY=dy*.10+.35;
+    return {min_x:b.min_x-padX,max_x:b.max_x+padX,min_y:b.min_y-padY,max_y:b.max_y+padY};
+  }
+
+  function itemCenter(item){
+    if(['line','dimension','door','window'].includes(item.kind))return {x:(item.x1+item.x2)/2,y:(item.y1+item.y2)/2};
+    if(item.kind==='rect')return {x:item.x+item.width/2,y:item.y+item.height/2};
+    return {x:item.x,y:item.y};
+  }
+  function selectedLayerCommands(commands) {
+    const key=layerFilter.value;
+    const regions={
+      ground:{minX:-1.6,maxX:13.6,minY:13.5,maxY:28.0},
+      floor1:{minX:14.4,maxX:29.6,minY:13.5,maxY:28.0},
+      floor2:{minX:-1.6,maxX:13.6,minY:-2.0,maxY:13.0},
+      floor3:{minX:14.4,maxX:29.6,minY:-2.0,maxY:13.0},
+      elevation:{minX:30.5,maxX:46.0,minY:-1.5,maxY:15.5}
+    };
+    if(key==='all')return commands.slice();
+    const r=regions[key];if(!r)return commands.slice();
+    return commands.filter(item=>{const c=itemCenter(item);return c.x>=r.minX&&c.x<=r.maxX&&c.y>=r.minY&&c.y<=r.maxY;});
+  }
+
+  function setupView() {
+    const w=stage.clientWidth,h=stage.clientHeight;
+    const b=boundsFor(activeCommands.length?activeCommands:compiled.commands);
+    const rangeX=Math.max(.1,b.max_x-b.min_x),rangeY=Math.max(.1,b.max_y-b.min_y);
+    const pad=34,innerW=Math.max(1,w-pad*2),innerH=Math.max(1,h-pad*2);
+    const scale=Math.max(.05,Math.min(innerW/rangeX,innerH/rangeY));
+    fitScale=scale;
+    const visibleW=innerW/scale,visibleH=innerH/scale;
+    const centerX=(b.min_x+b.max_x)/2,centerY=(b.min_y+b.max_y)/2;
+    const minX=centerX-visibleW/2,minY=centerY-visibleH/2;
+    view={w,h,scale,minX,minY,maxX:minX+visibleW,maxY:minY+visibleH,pad};
+    syncZoomControl();
+  }
+
+  const sx=x=>view.pad+(x-view.minX)*view.scale;
+  const sy=y=>view.h-view.pad-(y-view.minY)*view.scale;
+
+  function syncZoomControl(){
+    if(!view||!zoomSlider)return;
+    const ratio=view.scale/Math.max(.000001,fitScale);
+    const slider=50+50*Math.log(ratio)/Math.log(20);
+    zoomSlider.value=String(Math.max(0,Math.min(100,Math.round(slider))));
+    zoomValue.textContent=`${Math.round(ratio*100)}%`;
+    scaleReadout.textContent=`المقياس: ${view.scale.toFixed(2)} px/م · عجلة الفأرة أو إصبعان للتكبير · اسحب لتحريك اللوحة`;
+  }
+
+  function zoomView(factor,anchorX=null,anchorY=null){
+    if(!view||!compiled)return;
+    if(anchorX===null)anchorX=view.w/2;
+    if(anchorY===null)anchorY=view.h/2;
+    const worldX=view.minX+(anchorX-view.pad)/view.scale;
+    const worldY=view.minY+(view.h-view.pad-anchorY)/view.scale;
+    const nextScale=Math.max(fitScale*.05,Math.min(fitScale*20,view.scale*factor));
+    const rangeX=(view.w-view.pad*2)/nextScale,rangeY=(view.h-view.pad*2)/nextScale;
+    view.scale=nextScale;
+    view.minX=worldX-(anchorX-view.pad)/nextScale;view.maxX=view.minX+rangeX;
+    view.minY=worldY-(view.h-view.pad-anchorY)/nextScale;view.maxY=view.minY+rangeY;
+    render();syncZoomControl();
+  }
+
+  function fitToDrawing(){
+    if(!compiled)return;
+    setupView();render();syncZoomControl();
+  }
+
+  function drawGrid() {
+    const w=view.w,h=view.h,s=view.scale,p=view.pad,base=compiled.grid;
+    ctx.save();
+    ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,w,h);
+    // The drawing field has a dedicated top and left ruler, keeping coordinates readable.
+    ctx.fillStyle='#f0f3f6';ctx.fillRect(p,0,Math.max(0,w-p*2),p-3);ctx.fillRect(0,p-3,p-3,Math.max(0,h-p*2+3));
+    ctx.fillStyle='#e8edf1';ctx.fillRect(0,0,p-3,p-3);
+    ctx.strokeStyle='#d9e0e7';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p-3,0);ctx.lineTo(p-3,h);ctx.moveTo(0,p-3);ctx.lineTo(w,p-3);ctx.stroke();
+    if(gridVisible){
+      let major=base;
+      while(major*s<64)major*=2;
+      while(major*s>150)major/=2;
+      if(!Number.isFinite(major)||major<=0)major=1;
+      const minor=major/5;
+      const left=p,right=w-p,top=p,bottom=h-p;
+      ctx.save();ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+      ctx.strokeStyle='#edf1f4';ctx.lineWidth=1;
+      let firstX=Math.ceil(view.minX/minor)*minor;
+      for(let x=firstX;x<=view.maxX+minor*.01;x+=minor){const px=sx(x);if(Math.abs((x/major)-Math.round(x/major))<.00001)continue;ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.stroke();}
+      let firstY=Math.ceil(view.minY/minor)*minor;
+      for(let y=firstY;y<=view.maxY+minor*.01;y+=minor){const py=sy(y);if(Math.abs((y/major)-Math.round(y/major))<.00001)continue;ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(right,py);ctx.stroke();}
+      ctx.strokeStyle='#dce3e9';ctx.lineWidth=1;
+      firstX=Math.ceil(view.minX/major)*major;
+      for(let x=firstX;x<=view.maxX+major*.01;x+=major){const px=sx(x);ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.stroke();}
+      firstY=Math.ceil(view.minY/major)*major;
+      for(let y=firstY;y<=view.maxY+major*.01;y+=major){const py=sy(y);ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(right,py);ctx.stroke();}
+      if(view.minX<=0&&view.maxX>=0){ctx.strokeStyle='#9eb3c7';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(sx(0),top);ctx.lineTo(sx(0),bottom);ctx.stroke();}
+      if(view.minY<=0&&view.maxY>=0){ctx.strokeStyle='#9eb3c7';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(left,sy(0));ctx.lineTo(right,sy(0));ctx.stroke();}
+      ctx.restore();
+      // Coordinate marks on the ruler, consistent with the active engineering unit.
+      ctx.save();ctx.font='9px system-ui';ctx.fillStyle='#788695';ctx.textAlign='center';ctx.textBaseline='middle';
+      firstX=Math.ceil(view.minX/major)*major;
+      for(let x=firstX;x<=view.maxX+major*.01;x+=major){const px=sx(x);if(px<left||px>right)continue;ctx.strokeStyle='#aab6c2';ctx.beginPath();ctx.moveTo(px,p-8);ctx.lineTo(px,p-3);ctx.stroke();ctx.fillText(formatNumber(x),px,p-19);}
+      ctx.textAlign='center';
+      firstY=Math.ceil(view.minY/major)*major;
+      for(let y=firstY;y<=view.maxY+major*.01;y+=major){const py=sy(y);if(py<top||py>bottom)continue;ctx.strokeStyle='#aab6c2';ctx.beginPath();ctx.moveTo(p-8,py);ctx.lineTo(p-3,py);ctx.stroke();ctx.fillText(formatNumber(y),p/2-2,py);}
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function pathByLength(points, t) {
+    let lengths=[]; let total=0;
+    for(let i=1;i<points.length;i++){const len=Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]);lengths.push(len);total+=len;}
+    let remaining=total*Math.max(0,Math.min(1,t));
+    const out=[points[0]];
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],len=lengths[i-1];
+      if(remaining>=len){out.push(b);remaining-=len;continue;}
+      if(remaining>0){const f=remaining/len;out.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);}
+      break;
+    }
+    return {points:out,total};
+  }
+
+  function strokePath(points, color, width, t, close=false) {
+    const result=pathByLength(points,t);
+    if(result.points.length<2)return null;
+    ctx.beginPath();ctx.moveTo(result.points[0][0],result.points[0][1]);
+    for(let i=1;i<result.points.length;i++)ctx.lineTo(result.points[i][0],result.points[i][1]);
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+    const p=result.points[result.points.length-1];
+    ctx.beginPath();ctx.arc(p[0],p[1],3.1,0,Math.PI*2);ctx.fillStyle='#bd9440';ctx.fill();
+    return p;
+  }
+
+  function drawOne(item,t) {
+    const color=item.color||'#20252b';
+    if(item.kind==='line'){
+      const a=[sx(item.x1),sy(item.y1)],b=[sx(item.x2),sy(item.y2)];
+      strokePath([a,b],color,Math.max(1.5,item.width*view.scale),t);
+    } else if(item.kind==='rect'){
+      const x=sx(item.x), y=sy(item.y), w=item.width*view.scale, h=item.height*view.scale;
+      const points=[[x,y],[x+w,y],[x+w,y-h],[x,y-h],[x,y]];
+      strokePath(points,color,Math.max(1.5,item.stroke*view.scale),t);
+    } else if(item.kind==='circle'){
+      const cx=sx(item.x),cy=sy(item.y),r=item.radius*view.scale;
+      ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,t),false);
+      ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.5,item.stroke*view.scale);ctx.stroke();
+      if(t>0){const a=-Math.PI/2+Math.PI*2*t;ctx.beginPath();ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3.1,0,Math.PI*2);ctx.fillStyle='#bd9440';ctx.fill();}
+    } else if(item.kind==='door'){
+      const dx=item.x2-item.x1,dy=item.y2-item.y1,len=Math.hypot(dx,dy)||1;
+      const tx=dx/len,ty=dy/len,sign=item.direction==='خارج'?-1:1;
+      const nx=-ty*sign,ny=tx*sign;
+      const p1=[sx(item.x1),sy(item.y1)];
+      const leaf=[sx(item.x1+nx*len),sy(item.y1+ny*len)];
+      const startAngle=Math.atan2(-ty,tx),endAngle=Math.atan2(-ny,nx);
+      let delta=endAngle-startAngle;while(delta>Math.PI)delta-=2*Math.PI;while(delta<-Math.PI)delta+=2*Math.PI;
+      const arc=[];const steps=28;for(let i=0;i<=steps;i++){const a=startAngle+delta*i/steps;arc.push([p1[0]+Math.cos(a)*len*view.scale,p1[1]+Math.sin(a)*len*view.scale]);}
+      if(t<.45){strokePath([p1,leaf],color,1.7,Math.min(1,t/.45));}
+      else{strokePath([p1,leaf],color,1.7,1);strokePath(arc,color,1.25,(t-.45)/.55);}
+    } else if(item.kind==='window'){
+      const dx=item.x2-item.x1,dy=item.y2-item.y1,len=Math.hypot(dx,dy)||1;
+      const nx=-dy/len*.055,ny=dx/len*.055;
+      const a=[sx(item.x1+nx),sy(item.y1+ny)],b=[sx(item.x2+nx),sy(item.y2+ny)];
+      const c=[sx(item.x1-nx),sy(item.y1-ny)],d=[sx(item.x2-nx),sy(item.y2-ny)];
+      strokePath([a,b],'#2476c7',1.6,t);
+      if(t>.32)strokePath([c,d],'#2476c7',1.6,(t-.32)/.68);
+      if(t>.82){ctx.strokeStyle='#8bb7df';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(c[0],c[1]);ctx.moveTo(b[0],b[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();}
+    } else if(item.kind==='dimension'){
+      const dx=item.x2-item.x1,dy=item.y2-item.y1,len=Math.hypot(dx,dy)||1;
+      const nx=-dy/len,ny=dx/len,off=Number(item.offset ?? 0.8);
+      const x1=sx(item.x1),y1=sy(item.y1),x2=sx(item.x2),y2=sy(item.y2);
+      const ax=sx(item.x1+nx*off),ay=sy(item.y1+ny*off);
+      const bx=sx(item.x2+nx*off),by=sy(item.y2+ny*off);
+      ctx.save();ctx.strokeStyle='#9b762e';ctx.fillStyle='#9b762e';ctx.lineWidth=1.15;
+      ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(ax,ay);ctx.moveTo(x2,y2);ctx.lineTo(bx,by);ctx.stroke();ctx.setLineDash([]);
+      strokePath([[ax,ay],[bx,by]],'#9b762e',1.35,t);
+      if(t>.9){
+        const angle=Math.atan2(by-ay,bx-ax),head=6;
+        for(const [px,py,ang] of [[ax,ay,angle],[bx,by,angle+Math.PI]]){
+          ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+Math.cos(ang+.45)*head,py+Math.sin(ang+.45)*head);ctx.lineTo(px+Math.cos(ang-.45)*head,py+Math.sin(ang-.45)*head);ctx.closePath();ctx.fill();
+        }
+        // Dimension text is deliberately screen-horizontal: it never rotates with a sloped edge.
+        const midx=(ax+bx)/2,midy=(ay+by)/2;
+        const label=`${formatNumber(item.distance)} ${compiled.unit}`;
+        ctx.font='12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='ltr';
+        const tw=ctx.measureText(label).width+14,th=21;
+        ctx.fillStyle='#fffefa';ctx.fillRect(midx-tw/2,midy-th/2,tw,th);
+        ctx.strokeStyle='#e4d8bd';ctx.lineWidth=.8;ctx.strokeRect(midx-tw/2,midy-th/2,tw,th);
+        ctx.fillStyle='#6d5322';ctx.fillText(label,midx,midy);
+      }
+      ctx.restore();
+    } else if(item.kind==='text'){
+      const place=labelPositions.get(item.name);
+      if(t>.88&&place){ctx.save();ctx.globalAlpha=Math.min(1,(t-.88)/.12);ctx.font=`${place.font}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillStyle='rgba(255,254,250,.92)';ctx.fillRect(place.x-place.w/2-3,place.y-place.h/2-2,place.w+6,place.h+4);ctx.fillStyle='#28313b';ctx.fillText(item.name,place.x,place.y);ctx.restore();}
+    } else if(item.kind==='point'){
+      const r=2+5*t;ctx.beginPath();ctx.arc(sx(item.x),sy(item.y),r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+      if(t>.8){ctx.fillStyle='#525c68';ctx.font='10px system-ui';ctx.textAlign='left';ctx.fillText(item.name,sx(item.x)+8,sy(item.y)-8);}
+    }
+  }
+
+  function layoutTextLabels(items){
+    labelPositions=new Map();
+    const occupied=[];
+    const font=Math.max(7,Math.min(15,view.scale*.18+4));
+    ctx.save();ctx.font=`${font}px system-ui`;
+    const candidates=[[0,0],[0,-18],[0,18],[18,0],[-18,0],[0,-34],[0,34],[28,-18],[-28,-18],[28,18],[-28,18]];
+    for(const item of items){
+      if(item.kind!=='text')continue;
+      const x0=sx(item.x),y0=sy(item.y),w=ctx.measureText(item.name).width,h=font+5;
+      let chosen=null,bestScore=Infinity;
+      for(let ci=0;ci<candidates.length;ci++){
+        const [ox,oy]=candidates[ci],x=x0+ox,y=y0+oy;
+        const box={left:x-w/2-4,right:x+w/2+4,top:y-h/2-3,bottom:y+h/2+3};
+        if(box.right<4||box.left>view.w-4||box.bottom<4||box.top>view.h-4)continue;
+        let overlap=0;
+        for(const prior of occupied){
+          const ix=Math.max(0,Math.min(box.right,prior.right)-Math.max(box.left,prior.left));
+          const iy=Math.max(0,Math.min(box.bottom,prior.bottom)-Math.max(box.top,prior.top));
+          overlap+=ix*iy;
+        }
+        const score=overlap*10+ci*.01;
+        if(score<bestScore){bestScore=score;chosen={x,y,w,h,font,box};}
+        if(overlap===0)break;
+      }
+      if(chosen&&bestScore<Math.max(20,w*h*.45)){
+        labelPositions.set(item.name,chosen);occupied.push(chosen.box);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawSelectedHighlight(item){
+    if(!item)return;
+    ctx.save();ctx.strokeStyle='#d39a24';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.globalAlpha=.95;
+    if(['line','dimension','door','window'].includes(item.kind)){
+      ctx.beginPath();ctx.moveTo(sx(item.x1),sy(item.y1));ctx.lineTo(sx(item.x2),sy(item.y2));ctx.stroke();
+    }else if(item.kind==='rect'){
+      ctx.strokeRect(sx(item.x),sy(item.y+item.height),item.width*view.scale,item.height*view.scale);
+    }else if(item.kind==='circle'){
+      ctx.beginPath();ctx.arc(sx(item.x),sy(item.y),item.radius*view.scale,0,Math.PI*2);ctx.stroke();
+    }else if(item.kind==='text'){
+      const p=labelPositions.get(item.name);if(p)ctx.strokeRect(p.x-p.w/2-5,p.y-p.h/2-4,p.w+10,p.h+8);
+    }
+    ctx.restore();
+  }
+
+  function render() {
+    if(!compiled||!view)return;
+    drawGrid();
+    const toDraw=current?[...shown,current.item]:shown;
+    layoutTextLabels(toDraw);
+    for(const item of shown)drawOne(item,1);
+    if(current)drawOne(current.item,current.progress);
+    drawSelectedHighlight(selectedItem);
+    drawToolPreview();
+  }
+
+  function drawToolPreview(){
+    if(activeTool==='select'||!hoverPoint||!view)return;
+    const b=hoverPoint,px=sx(b.x),py=sy(b.y);
+    ctx.save();ctx.lineWidth=1.8;ctx.strokeStyle='#c18e2e';ctx.fillStyle='rgba(196,154,67,.10)';ctx.setLineDash([6,4]);
+    if(pendingPoint){
+      const a=pendingPoint,ax=sx(a.x),ay=sy(a.y);
+      ctx.beginPath();
+      if(activeTool==='rect'){
+        const left=Math.min(ax,px),top=Math.min(ay,py),w=Math.abs(px-ax),h=Math.abs(py-ay);ctx.rect(left,top,w,h);ctx.fill();ctx.stroke();
+      }else if(activeTool==='circle'){
+        ctx.arc(ax,ay,Math.hypot(px-ax,py-ay),0,Math.PI*2);ctx.stroke();
+      }else if(activeTool==='wall'){
+        const dx=px-ax,dy=py-ay,len=Math.hypot(dx,dy)||1,nx=-dy/len*4,ny=dx/len*4;
+        ctx.moveTo(ax+nx,ay+ny);ctx.lineTo(px+nx,py+ny);ctx.moveTo(ax-nx,ay-ny);ctx.lineTo(px-nx,py-ny);ctx.stroke();
+      }else{
+        ctx.moveTo(ax,ay);ctx.lineTo(px,py);ctx.stroke();
+      }
+      if(['dimension'].includes(activeTool)){
+        const length=Math.hypot(b.x-a.x,b.y-a.y);ctx.setLineDash([]);ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle='#73551d';ctx.fillText(`${formatNumber(length)} ${compiled.unit}`,(ax+px)/2,(ay+py)/2-8);
+      }
+      ctx.setLineDash([]);ctx.fillStyle='#fff8e8';ctx.strokeStyle='#b57d20';
+      ctx.beginPath();ctx.arc(ax,ay,4.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+    }
+    // Precision crosshair and current snap target.
+    ctx.setLineDash([]);ctx.strokeStyle=activeSnap&&activeSnap.kind!=='grid'?'#27866b':'#b8872d';ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.moveTo(px-9,py);ctx.lineTo(px+9,py);ctx.moveTo(px,py-9);ctx.lineTo(px,py+9);ctx.stroke();
+    ctx.beginPath();ctx.arc(px,py,4,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
+
+  function formatNumber(value){return Number(value.toFixed(3)).toString();}
+  function setStatus(text,type='idle'){
+    statusText.textContent=text;statusDot.className='dot'+(type==='ok'?' ok':type==='err'?' err':'');
+  }
+  function updateProgress(){
+    const total=activeCommands.length;
+    const done=shown.length+(current?current.progress:0);
+    progressBar.style.width=total?`${Math.min(100,done/total*100)}%`:'0%';
+    document.getElementById('countPill').textContent=`${shown.length}/${total} عنصر`;
+  }
+  function selectionDescription(item){
+    if(!item)return 'اضغط على عنصر في اللوحة أو على اسمه في قائمة العناصر لعرض قياساته.';
+    const f=formatNumber,xy=(x,y)=>`X ${f(x)} · Y ${f(y)} ${compiled.unit}`;
+    if(['line','dimension','door','window'].includes(item.kind)){
+      const length=Math.hypot(item.x2-item.x1,item.y2-item.y1);
+      return `${xy(item.x1,item.y1)} ← ${xy(item.x2,item.y2)} · الطول ${f(length)} ${compiled.unit}`;
+    }
+    if(item.kind==='rect')return `${xy(item.x,item.y)} · ${f(item.width)} × ${f(item.height)} ${compiled.unit} · المساحة ${f(item.width*item.height)} ${compiled.unit}²`;
+    if(item.kind==='circle')return `${xy(item.x,item.y)} · نصف القطر ${f(item.radius)} ${compiled.unit} · القطر ${f(item.radius*2)} ${compiled.unit}`;
+    return xy(item.x,item.y);
+  }
+  function selectItem(item){
+    selectedItem=item||null;
+    if(item){selectionInfo.textContent=`${item.name} · ${kindName(item.kind)}`;selectedItemName.textContent=item.name;selectedItemData.textContent=selectionDescription(item);setStatus(`تم تحديد: ${item.name}`,'ok');}
+    else{selectionInfo.textContent='حدد عنصراً لعرض بياناته';selectedItemName.textContent='لم يتم التحديد';selectedItemData.textContent=selectionDescription(null);}
+    render();updateList();
+  }
+  function updateList(active=-1){
+    if(!compiled){commandList.innerHTML='<div class="legend">قائمة خطوات الرسم ستظهر هنا بعد التحقق.</div>';document.getElementById('entityCountLabel').textContent='0 عنصر';return;}
+    document.getElementById('entityCountLabel').textContent=`${activeCommands.length} عنصر`;
+    commandList.innerHTML='';
+    const query=(commandSearch?.value||'').trim().toLocaleLowerCase();
+    activeCommands.forEach((item,i)=>{
+      if(query&&!item.name.toLocaleLowerCase().includes(query)&&!kindName(item.kind).toLocaleLowerCase().includes(query))return;
+      const row=document.createElement('button');row.type='button';row.className='command'+(i<shown.length?' done':'')+(i===active?' active':'')+(selectedItem?.name===item.name?' selected':'');row.setAttribute('aria-label',`تحديد ${item.name}`);
+      const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');
+      const label=document.createElement('span');label.textContent=`${kindName(item.kind)} · ${item.name}`;label.title=item.name;
+      const tick=document.createElement('span');tick.className='tick';tick.textContent=i<shown.length?'✓':i===active?'●':'↗';
+      row.append(num,label,tick);row.addEventListener('click',()=>selectItem(item));commandList.append(row);
+    });
+    const activeRow=commandList.querySelector('.active');if(activeRow)activeRow.scrollIntoView({block:'nearest'});
+  }
+  function kindName(kind){return ({line:'خط',rect:'مستطيل',circle:'دائرة',door:'باب',window:'نافذة',dimension:'قياس',text:'نص',point:'نقطة'})[kind]||kind;}
+  commandSearch.addEventListener('input',()=>updateList());
+
+  async function compile() {
+    stopAnimation();
+    errorBox.classList.remove('show');
+    setStatus('جاري التحقق من الأوامر…');
+    try{
+      const response=await fetch('/compile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:code.value})});
+      const data=await response.json();
+      if(!response.ok){
+        const line=data.line?`السطر ${data.line}: `:'';
+        throw new Error(line+data.error);
+      }
+      compiled=data;activeCommands=selectedLayerCommands(data.commands);shown=[];nextIndex=0;current=null;paused=false;runAll=false;dirty=false;selectItem(null);
+      setupView();render();syncZoomControl();emptyNote.style.display='none';
+      document.getElementById('unitPill').textContent=`الوحدة: ${unitLabel(data.unit)}`;
+      document.getElementById('countPill').textContent=`0/${activeCommands.length} عنصر`;
+      svgBtn.disabled=false;pauseBtn.disabled=true;pauseBtn.textContent='إيقاف مؤقت';
+      updateList();updateLayerCounts();updateProgress();
+      setStatus(`الكود صحيح · ${data.count} عنصر · المعروض ${activeCommands.length}`,'ok');
+      return true;
+    }catch(error){
+      errorBox.textContent=error.message||String(error);errorBox.classList.add('show');
+      setStatus('يوجد خطأ في الكود','err');
+      return false;
+    }
+  }
+  function unitLabel(unit){return unit==='m'?'متر':unit==='cm'?'سنتيمتر':'ملليمتر';}
+
+  function stopAnimation(){if(raf!==null){cancelAnimationFrame(raf);raf=null;}paused=false;current=null;runAll=false;}
+  function drawNext(single=false){
+    if(!compiled || nextIndex>=activeCommands.length){
+      runAll=false;pauseBtn.disabled=true;setStatus('اكتمل الرسم','ok');updateProgress();return;
+    }
+    const item=activeCommands[nextIndex];current={item,progress:0};
+    const length=shapeLength(item);
+    const duration=Math.max(140,Math.min(1400,280+length*16))/Number(speedInput.value);
+    startedAt=performance.now();progress=0;paused=false;
+    pauseBtn.disabled=false;pauseBtn.textContent='إيقاف مؤقت';
+    setStatus(`يرسم الآن: ${item.name}`);updateList(nextIndex);
+    const tick=(now)=>{
+      if(paused)return;
+      current.progress=Math.min(1,(now-startedAt)/duration);
+      render();updateProgress();
+      if(current.progress>=1){
+        shown.push(item);current=null;nextIndex++;render();updateProgress();updateList();
+        if(runAll && nextIndex<activeCommands.length){drawNext(false);}
+        else if(nextIndex>=activeCommands.length){runAll=false;pauseBtn.disabled=true;setStatus('اكتمل الرسم','ok');}
+        else {setStatus(`اكتملت الخطوة ${nextIndex} من ${activeCommands.length}`,'ok');pauseBtn.disabled=true;}
+        return;
+      }
+      raf=requestAnimationFrame(tick);
+    };
+    raf=requestAnimationFrame(tick);
+  }
+  function shapeLength(item){
+    if(item.kind==='line'||item.kind==='dimension'||item.kind==='door'||item.kind==='window')return Math.hypot(item.x2-item.x1,item.y2-item.y1);
+    if(item.kind==='rect')return 2*(item.width+item.height);
+    if(item.kind==='circle')return 2*Math.PI*item.radius;
+    return .5;
+  }
+  async function runAllCommands(){
+    if(!compiled || dirty || nextIndex>=activeCommands.length){if(!await compile())return;}
+    if(current){stopAnimation();current=null;}
+    runAll=true;setStatus('بدأ التنفيذ المتتابع');drawNext(false);
+  }
+  async function stepOne(){
+    if(!compiled || dirty){if(!await compile())return;}
+    if(current){return;}
+    runAll=false;drawNext(true);
+  }
+  function togglePause(){
+    if(!current){return;}
+    if(!paused){
+      progress=current.progress;paused=true;if(raf!==null)cancelAnimationFrame(raf);raf=null;
+      pauseBtn.textContent='متابعة';setStatus('الرسم متوقف مؤقتاً');
+    }else{
+      paused=false;const item=current.item;const duration=Math.max(450,Math.min(1700,650+shapeLength(item)*45))/Number(speedInput.value);
+      startedAt=performance.now()-progress*duration;pauseBtn.textContent='إيقاف مؤقت';
+      const tick=(now)=>{if(paused)return;current.progress=Math.min(1,(now-startedAt)/duration);render();updateProgress();if(current.progress>=1){shown.push(item);current=null;nextIndex++;render();updateList();updateProgress();if(runAll&&nextIndex<activeCommands.length)drawNext(false);else if(nextIndex>=activeCommands.length){runAll=false;pauseBtn.disabled=true;setStatus('اكتمل الرسم','ok');}else{pauseBtn.disabled=true;setStatus(`اكتملت الخطوة ${nextIndex} من ${activeCommands.length}`,'ok');}}else{raf=requestAnimationFrame(tick);}};
+      raf=requestAnimationFrame(tick);setStatus(`يرسم الآن: ${item.name}`);
+    }
+  }
+  function resetDrawing(){
+    stopAnimation();if(compiled){shown=[];nextIndex=0;setupView();render();syncZoomControl();updateList();updateProgress();pauseBtn.disabled=true;setStatus('تمت إعادة الورقة');}
+    else {ctx.clearRect(0,0,canvas.width,canvas.height);emptyNote.style.display='grid';setStatus('بانتظار الأوامر');}
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));}
+  function downloadSVG(){
+    if(!compiled)return;
+    const b=commandBounds(activeCommands),pad=.5,minX=b.min_x-pad,w=(b.max_x-b.min_x)+pad*2,h=(b.max_y-b.min_y)+pad*2;
+    const Y=y=>b.max_y+pad-y;
+    const exportTextSize=Math.max(0.20,(b.max_x-b.min_x)/100);
+    const parts=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX} ${-b.max_y-pad} ${w} ${h}" width="1200" height="900">`,`<g transform="scale(1,-1)">`];
+    for(const c of activeCommands){
+      if(c.kind==='line')parts.push(`<line x1="${c.x1}" y1="${c.y1}" x2="${c.x2}" y2="${c.y2}" stroke="${c.color}" stroke-width="${c.width}"/>`);
+      if(c.kind==='rect')parts.push(`<rect x="${c.x}" y="${c.y}" width="${c.width}" height="${c.height}" fill="none" stroke="${c.color}" stroke-width="${c.stroke}"/>`);
+      if(c.kind==='circle')parts.push(`<circle cx="${c.x}" cy="${c.y}" r="${c.radius}" fill="none" stroke="${c.color}" stroke-width="${c.stroke}"/>`);
+      if(c.kind==='point')parts.push(`<circle cx="${c.x}" cy="${c.y}" r="0.04" fill="${c.color}"/>`);
+      if(c.kind==='door'){
+        const dx=c.x2-c.x1,dy=c.y2-c.y1,len=Math.hypot(dx,dy)||1,tx=dx/len,ty=dy/len,sign=c.direction==='خارج'?-1:1,nx=-ty*sign,ny=tx*sign;
+        const ex=c.x1+nx*len,ey=c.y1+ny*len;
+        parts.push(`<line x1="${c.x1}" y1="${c.y1}" x2="${ex}" y2="${ey}" stroke="#20252b" stroke-width="0.025"/>`);
+        parts.push(`<path d="M ${c.x2} ${c.y2} A ${len} ${len} 0 0 ${sign===1?0:1} ${ex} ${ey}" fill="none" stroke="#737b86" stroke-width="0.018"/>`);
+      }
+      if(c.kind==='window'){
+        const dx=c.x2-c.x1,dy=c.y2-c.y1,len=Math.hypot(dx,dy)||1,nx=-dy/len*.05,ny=dx/len*.05;
+        parts.push(`<line x1="${c.x1+nx}" y1="${c.y1+ny}" x2="${c.x2+nx}" y2="${c.y2+ny}" stroke="#2476c7" stroke-width="0.035"/>`);
+        parts.push(`<line x1="${c.x1-nx}" y1="${c.y1-ny}" x2="${c.x2-nx}" y2="${c.y2-ny}" stroke="#2476c7" stroke-width="0.035"/>`);
+      }
+      if(c.kind==='dimension'){
+        const dx=c.x2-c.x1,dy=c.y2-c.y1,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,off=Number(c.offset??.8);
+        const ax=c.x1+nx*off,ay=c.y1+ny*off,bx=c.x2+nx*off,by=c.y2+ny*off;
+        const mx=(ax+bx)/2,my=(ay+by)/2,label=`${formatNumber(c.distance)} ${compiled.unit}`;
+        const boxH=exportTextSize*1.55,boxW=Math.max(exportTextSize*3.8,label.length*exportTextSize*.62);
+        parts.push(`<line x1="${c.x1}" y1="${c.y1}" x2="${ax}" y2="${ay}" stroke="#9b762e" stroke-width="0.012" stroke-dasharray="0.08 0.06"/>`);
+        parts.push(`<line x1="${c.x2}" y1="${c.y2}" x2="${bx}" y2="${by}" stroke="#9b762e" stroke-width="0.012" stroke-dasharray="0.08 0.06"/>`);
+        parts.push(`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#9b762e" stroke-width="0.018"/>`);
+        parts.push(`<rect x="${mx-boxW/2}" y="${my-boxH/2}" width="${boxW}" height="${boxH}" fill="#fffefa" stroke="#e4d8bd" stroke-width="0.012"/>`);
+        parts.push(`<text x="${mx}" y="${my+0.055}" font-size="${exportTextSize}" text-anchor="middle" fill="#6d5322" transform="translate(0,${2*my}) scale(1,-1)">${esc(label)}</text>`);
+      }
+      if(c.kind==='text')parts.push(`<text x="${c.x}" y="${c.y}" font-size="${exportTextSize}" transform="translate(0,${2*c.y}) scale(1,-1)">${esc(c.name)}</text>`);
+    }
+    parts.push('</g></svg>');
+    const blob=new Blob([parts.join('\n')],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`lam-e-${layerFilter.value}-drawing.svg`;a.click();URL.revokeObjectURL(url);
+  }
+
+  runBtn.addEventListener('click',runAllCommands);
+  stepBtn.addEventListener('click',stepOne);
+  pauseBtn.addEventListener('click',togglePause);
+  resetBtn.addEventListener('click',resetDrawing);
+  checkBtn.addEventListener('click',async()=>{if(await compile())setStatus(`الكود سليم · ${compiled.count} عنصر جاهز للرسم`,'ok');});
+  svgBtn.addEventListener('click',downloadSVG);
+  openBtn.addEventListener('click',()=>openFile.click());
+  openFile.addEventListener('change',async()=>{
+    const file=openFile.files&&openFile.files[0];if(!file)return;
+    if(!file.name.toLowerCase().endsWith('.lam')){errorBox.textContent='اختر ملفاً بامتداد .lam';errorBox.classList.add('show');return;}
+    try{code.value=await file.text();code.dispatchEvent(new Event('input'));document.getElementById('fileLabel').textContent=file.name;setStatus(`تم فتح ${file.name}`,'ok');}
+    catch(error){errorBox.textContent=`تعذر فتح الملف: ${error.message}`;errorBox.classList.add('show');}
+    openFile.value='';
+  });
+  saveBtn.addEventListener('click',()=>{
+    const blob=new Blob([code.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-lam-drawing.lam';a.click();URL.revokeObjectURL(url);
+  });
+  speedInput.addEventListener('input',()=>speedValue.textContent=`${speedInput.value}×`);
+  zoomInBtn.addEventListener('click',()=>zoomView(1.25));
+  zoomOutBtn.addEventListener('click',()=>zoomView(0.8));
+  fitBtn.addEventListener('click',fitToDrawing);
+  zoomSlider.addEventListener('input',()=>{if(!view)return;const target=fitScale*Math.pow(20,(Number(zoomSlider.value)-50)/50);zoomView(target/view.scale);});
+  layerFilter.addEventListener('change',()=>{
+    if(!compiled)return;stopAnimation();activeCommands=selectedLayerCommands(compiled.commands);shown=[];nextIndex=0;current=null;selectItem(null);
+    setupView();render();updateList();updateProgress();pauseBtn.disabled=true;setStatus(`تم عرض الطبقة: ${layerFilter.options[layerFilter.selectedIndex].text} · ${activeCommands.length} عنصر`,'ok');
+  });
+  function syncLayerRows(){
+    layerRows.forEach(row=>row.classList.toggle('active',row.dataset.layerKey===layerFilter.value));
+  }
+  function updateLayerCounts(){
+    const original=layerFilter.value;
+    for(const key of ['all','ground','floor1','floor2','floor3','elevation']){
+      layerFilter.value=key;
+      const node=document.querySelector(`[data-count-for="${key}"]`);
+      if(node)node.textContent=compiled?String(selectedLayerCommands(compiled.commands).length):'—';
+    }
+    layerFilter.value=original;
+    syncLayerRows();
+  }
+  layerRows.forEach(row=>row.addEventListener('click',()=>{
+    layerFilter.value=row.dataset.layerKey;
+    layerFilter.dispatchEvent(new Event('change'));
+    syncLayerRows();
+  }));
+  layerFilter.addEventListener('change',syncLayerRows);
+  function toggleDock(name){
+    const cls=name==='code'?'hide-code':'hide-inspector';
+    document.body.classList.toggle(cls);
+    const hidden=document.body.classList.contains(cls);
+    const btn=name==='code'?toggleCodeBtn:toggleInspectorBtn;
+    btn.classList.toggle('toggle-active',!hidden);
+    setTimeout(()=>{fitCanvas();if(compiled)render();},90);
+  }
+  toggleCodeBtn.addEventListener('click',()=>toggleDock('code'));
+  toggleInspectorBtn.addEventListener('click',()=>toggleDock('inspector'));
+
+  function setFullscreen(enabled){stage.classList.toggle('fullscreen',enabled);fullscreenBtn.style.display=enabled?'none':'inline-flex';exitStageFullscreenBtn.style.display=enabled?'inline-flex':'none';setTimeout(()=>{fitCanvas();if(compiled)render();},100);}
+  fullscreenBtn.addEventListener('click',()=>setFullscreen(true));
+  exitStageFullscreenBtn.addEventListener('click',()=>setFullscreen(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('fullscreen'))setFullscreen(false);else if(e.key==='Escape'&&pendingPoint){pendingPoint=null;render();setStatus('تم إلغاء نقطة الرسم');}else if(e.key==='Escape'&&activeTool!=='select'){setActiveTool('select');}else if(e.key==='Escape'&&selectedItem)selectItem(null);});
+  document.addEventListener('keydown',e=>{if(document.activeElement===code||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;const map={v:'select',l:'line',w:'wall',r:'rect',c:'circle',d:'dimension'};const tool=map[e.key.toLowerCase()];if(tool){e.preventDefault();setActiveTool(tool);}});
+  gridBtn.addEventListener('click',()=>{
+    gridVisible=!gridVisible;gridBtn.setAttribute('aria-pressed',String(gridVisible));
+    gridBtn.textContent=gridVisible?'الشبكة':'إظهار الشبكة';gridBtn.classList.toggle('snap-active',gridVisible);if(compiled)render();
+  });
+  snapBtn.addEventListener('click',()=>{snapEnabled=!snapEnabled;snapBtn.setAttribute('aria-pressed',String(snapEnabled));snapBtn.classList.toggle('snap-active',snapEnabled);snapBtn.textContent=snapEnabled?'OSNAP + GRID':'التقاط حر';if(hoverPoint)render();});
+  orthoBtn.addEventListener('click',()=>{orthoEnabled=!orthoEnabled;orthoBtn.setAttribute('aria-pressed',String(orthoEnabled));orthoBtn.classList.toggle('snap-active',orthoEnabled);setStatus(orthoEnabled?'تم تفعيل التقييد الأفقي/الرأسي ORTHO':'تم إيقاف ORTHO');if(hoverPoint)render();});
+  loadExampleBtn.addEventListener('click',async()=>{
+    const key=exampleChoice.value;layerFilter.value='all';
+    try{
+      if(key==='house4'){
+        const response=await fetch('/examples/house-4-floors.lam');
+        if(!response.ok)throw new Error('تعذر تحميل نموذج المنزل ذي الأربعة طوابق');
+        code.value=await response.text();
+      }else code.value=examples[key]||bridgeExample;
+      code.dispatchEvent(new Event('input'));
+      const fileNames={bridge:'examples / bridge-viaduct-concept-2d.lam','bridge-section':'examples / bridge-cross-section-2d.lam',house:'examples / house-plan-2d.lam',house4:'examples / house-4-floors.lam'};
+      const subtitles={bridge:'جسر ركائزي تعليمي 1.2 كم · مسقط أفقي وواجهة جانبية · أبعاد افتراضية غير تنفيذية','bridge-section':'مقطع عرضي تعليمي · عرض 28 م · مساران · عارضة وركيزة رمزيتان',house:'مخطط منزل صغير 8 × 6 م',house4:'منزل تعليمي من أربعة طوابق · 411 عنصراً · اختر الطبقة لفحص كل طابق منفرداً'};
+      document.getElementById('fileLabel').textContent=fileNames[key]||fileNames.bridge;
+      document.getElementById('drawingSubtitle').textContent=subtitles[key]||subtitles.bridge;
+      setStatus(key==='bridge-section'?'تم تحميل المقطع العرضي للجسر':key==='bridge'?'تم تحميل مخطط الجسر العام':key==='house4'?'تم تحميل منزل أربعة طوابق':'تم تحميل مثال المنزل','ok');
+    }catch(error){errorBox.textContent=error.message||String(error);errorBox.classList.add('show');setStatus('تعذر تحميل المثال','err');}
+  });
+  code.addEventListener('input',()=>{
+    dirty=true;svgBtn.disabled=true;errorBox.classList.remove('show');
+    if(current){stopAnimation();render();updateProgress();}
+    setStatus('الكود تغيّر؛ أعد التحقق قبل الرسم');
+  });
+  code.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();runAllCommands();}});
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveBtn.click();return;}
+    if(e.key==='Enter' && document.activeElement!==code && document.activeElement.tagName!=='BUTTON'){runAllCommands();}
+    if(e.code==='Space'&&document.activeElement!==code){e.preventDefault();togglePause();}
+    if(document.activeElement!==code&&(e.key==='+'||e.key==='=')){e.preventDefault();zoomView(1.2);}
+    if(document.activeElement!==code&&e.key==='-'){e.preventDefault();zoomView(.83);}
+    if(document.activeElement!==code&&e.key==='0'){e.preventDefault();fitToDrawing();}
+  });
+  const toolMessages={select:'وضع التحديد · اسحب لتحريك اللوحة',line:'الخط: اختر نقطة البداية ثم نقطة النهاية',wall:'الجدار: اختر بداية الجدار ثم نهايته',rect:'المستطيل: اختر زاويتين متقابلتين',circle:'الدائرة: اختر المركز ثم نقطة على المحيط',dimension:'القياس: اختر نقطتي القياس',door:'الباب: اختر نقطتي فتحة الباب',window:'النافذة: اختر نقطتي النافذة'};
+  function setActiveTool(tool){
+    if(tool!=='select'&&(!compiled||dirty)){
+      setStatus('يتم تجهيز مساحة الرسم أولاً…');
+      compile().then(ok=>{if(!ok)return;shown=activeCommands.slice();nextIndex=activeCommands.length;render();updateList();updateProgress();setActiveTool(tool);});
+      return;
+    }
+    activeTool=tool;pendingPoint=null;activeSnap=null;hoverPoint=null;
+    drawToolButtons.forEach(btn=>{const active=btn.dataset.drawTool===tool;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
+    stage.classList.toggle('tool-active',tool!=='select');toolTip.textContent=toolMessages[tool]||toolMessages.select;
+    setStatus(toolMessages[tool]||'وضع التحديد');if(compiled)render();
+  }
+  function snapWorld(point){
+    activeSnap=null;
+    if(!snapEnabled||!compiled)return point;
+    // Prefer CAD object snaps (endpoints, midpoints and circle centers) over grid snapping.
+    const candidates=[];
+    const add=(x,y,kind)=>candidates.push({x,y,kind});
+    for(const item of activeCommands){
+      if(['line','dimension','door','window'].includes(item.kind)){
+        add(item.x1,item.y1,'endpoint');add(item.x2,item.y2,'endpoint');
+        add((item.x1+item.x2)/2,(item.y1+item.y2)/2,'midpoint');
+      }else if(item.kind==='rect'){
+        const x1=item.x,y1=item.y,x2=item.x+item.width,y2=item.y+item.height;
+        add(x1,y1,'endpoint');add(x2,y1,'endpoint');add(x2,y2,'endpoint');add(x1,y2,'endpoint');
+        add((x1+x2)/2,(y1+y2)/2,'midpoint');
+      }else if(item.kind==='circle')add(item.x,item.y,'center');
+      else if(item.kind==='point')add(item.x,item.y,'endpoint');
+    }
+    const tolerance=11/Math.max(.0001,view?.scale||1);
+    let best=null,bestD=tolerance;
+    for(const c of candidates){const d=Math.hypot(c.x-point.x,c.y-point.y);if(d<bestD){best=c;bestD=d;}}
+    if(best){activeSnap=best;return {x:best.x,y:best.y};}
+    const step=Number(compiled.grid)||1;
+    const gridPoint={x:Math.round(point.x/step)*step,y:Math.round(point.y/step)*step,kind:'grid'};
+    activeSnap=gridPoint;return {x:gridPoint.x,y:gridPoint.y};
+  }
+  function constrainDraftPoint(point){
+    if(!orthoEnabled||!pendingPoint)return point;
+    const dx=point.x-pendingPoint.x,dy=point.y-pendingPoint.y;
+    return Math.abs(dx)>=Math.abs(dy)?{x:point.x,y:pendingPoint.y}:{x:pendingPoint.x,y:point.y};
+  }
+  function coordinateText(n){return Number(n.toFixed(4)).toString();}
+  function generatedName(kind){
+    const prefix={line:'خط مرسوم',wall:'جدار مرسوم',rect:'مستطيل مرسوم',circle:'دائرة مرسومة',dimension:'قياس مرسوم',door:'باب مرسوم',window:'نافذة مرسومة'}[kind]||'عنصر مرسوم';
+    const used=new Set((compiled?.commands||[]).map(item=>item.name));let i=(compiled?.commands?.length||0)+1,name=`${prefix} ${i}`;
+    while(used.has(name)){i++;name=`${prefix} ${i}`;}return name;
+  }
+  async function commitDrawTool(tool,a,b){
+    const x1=coordinateText(a.x),y1=coordinateText(a.y),x2=coordinateText(b.x),y2=coordinateText(b.y);
+    const name=generatedName(tool);let command='';
+    if(['line','wall','dimension','door','window'].includes(tool)&&Math.hypot(b.x-a.x,b.y-a.y)<1e-6){setStatus('اختر نقطتين مختلفتين؛ طول العنصر يجب أن يكون أكبر من صفر','err');return;}
+    if(tool==='line')command=`خط "${name}" من (${x1}, ${y1}) إلى (${x2}, ${y2})`;
+    else if(tool==='wall')command=`جدار "${name}" من (${x1}, ${y1}) إلى (${x2}, ${y2}) سماكة 0.2 لون "أسود"`;
+    else if(tool==='rect'){
+      const width=Math.abs(b.x-a.x),height=Math.abs(b.y-a.y);
+      if(width<1e-6||height<1e-6){setStatus('المستطيل يحتاج عرضاً وارتفاعاً أكبر من صفر','err');return;}
+      command=`مستطيل "${name}" عند (${coordinateText(Math.min(a.x,b.x))}, ${coordinateText(Math.min(a.y,b.y))}) طول ${coordinateText(width)} عرض ${coordinateText(height)}`;
+    }else if(tool==='circle'){
+      const radius=Math.hypot(b.x-a.x,b.y-a.y);if(radius<1e-6){setStatus('نصف قطر الدائرة يجب أن يكون أكبر من صفر','err');return;}
+      command=`دائرة "${name}" مركز (${x1}, ${y1}) نصف_قطر ${coordinateText(radius)}`;
+    }else if(tool==='dimension')command=`قياس "${name}" من (${x1}, ${y1}) إلى (${x2}, ${y2})`;
+    else if(tool==='door')command=`باب "${name}" من (${x1}, ${y1}) إلى (${x2}, ${y2}) اتجاه "داخل"`;
+    else if(tool==='window')command=`نافذة "${name}" من (${x1}, ${y1}) إلى (${x2}, ${y2})`;
+    if(!command)return;
+    layerFilter.value='all';code.value=code.value.trimEnd()+`\n${command}\n`;code.dispatchEvent(new Event('input'));
+    if(await compile()){
+      shown=activeCommands.slice();nextIndex=activeCommands.length;current=null;render();updateList();updateProgress();
+      const added=activeCommands.find(item=>item.name===name);if(added)selectItem(added);
+      setStatus(`أُضيف ${tool==='wall'?'جدار':kindName(tool)}: ${name}`,'ok');
+    }
+  }
+  function handleDrawToolClick(e){
+    if(activeTool==='select'||!compiled||!view)return false;
+    const rect=canvas.getBoundingClientRect(),raw=screenToWorld(e.clientX-rect.left,e.clientY-rect.top),point=constrainDraftPoint(snapWorld(raw));
+    if(!pendingPoint){pendingPoint=point;hoverPoint=point;setStatus(`نقطة البداية: X ${formatNumber(point.x)} · Y ${formatNumber(point.y)} · اختر النقطة الثانية`,'ok');render();}
+    else{const first=pendingPoint;pendingPoint=null;hoverPoint=point;commitDrawTool(activeTool,first,point);render();}
+    return true;
+  }
+  drawToolButtons.forEach(btn=>btn.addEventListener('click',()=>setActiveTool(btn.dataset.drawTool)));
+
+  function screenToWorld(x,y){
+    return {x:view.minX+(x-view.pad)/view.scale,y:view.minY+(view.h-view.pad-y)/view.scale};
+  }
+  function pointerDistance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+  function pointerMidpoint(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
+  function updateCursorCoords(e){
+    const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;let w=screenToWorld(x,y);
+    if(snapEnabled&&compiled)w=constrainDraftPoint(snapWorld(w));
+    document.getElementById('cursorCoords').textContent=`X: ${formatNumber(w.x)} · Y: ${formatNumber(w.y)} ${compiled.unit}${activeSnap?.kind==='grid'?' · GRID':activeSnap?' · OSNAP':''}${orthoEnabled?' · ORTHO':''}`;
+  }
+  function pointSegmentDistance(px,py,x1,y1,x2,y2){
+    const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/l2));
+    return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));
+  }
+  function inspectAt(x,y){
+    if(!compiled||!view)return;
+    let best=null,bestDistance=13;
+    for(const item of activeCommands){
+      let d=Infinity;
+      if(['line','dimension','door','window'].includes(item.kind))d=pointSegmentDistance(x,y,sx(item.x1),sy(item.y1),sx(item.x2),sy(item.y2));
+      else if(item.kind==='rect'){
+        const l=sx(item.x),r=sx(item.x+item.width),t=sy(item.y+item.height),b=sy(item.y);
+        d=Math.min(pointSegmentDistance(x,y,l,t,r,t),pointSegmentDistance(x,y,r,t,r,b),pointSegmentDistance(x,y,r,b,l,b),pointSegmentDistance(x,y,l,b,l,t));
+      }else if(item.kind==='circle')d=Math.abs(Math.hypot(x-sx(item.x),y-sy(item.y))-item.radius*view.scale);
+      else if(item.kind==='text'){const p=labelPositions.get(item.name);if(p&&x>=p.x-p.w/2-5&&x<=p.x+p.w/2+5&&y>=p.y-p.h/2-5&&y<=p.y+p.h/2+5)d=0;}
+      if(d<bestDistance){bestDistance=d;best=item;}
+    }
+    selectItem(best);
+    if(!best)selectionInfo.textContent='لم يتم تحديد عنصر؛ قرّب العرض أو اختره من القائمة.';
+  }
+
+  canvas.addEventListener('pointerdown',e=>{
+    if(!view)return;
+    if(e.pointerType==='mouse'&&e.button===1){
+      e.preventDefault();const rect=canvas.getBoundingClientRect(),pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
+      activePointers.set(e.pointerId,pos);try{canvas.setPointerCapture(e.pointerId);}catch(_){ }
+      pointerPan={id:e.pointerId,startX:pos.x,startY:pos.y,minX:view.minX,minY:view.minY,moved:true};return;
+    }
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(activeTool!=='select'){e.preventDefault();handleDrawToolClick(e);return;}
+    const rect=canvas.getBoundingClientRect(),pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
+    activePointers.set(e.pointerId,pos);
+    try{canvas.setPointerCapture(e.pointerId);}catch(_){ }
+    if(activePointers.size>=2){
+      const pts=[...activePointers.values()],mid=pointerMidpoint(pts[0],pts[1]),world=screenToWorld(mid.x,mid.y);
+      pinchGesture={distance:Math.max(1,pointerDistance(pts[0],pts[1])),scale:view.scale,worldX:world.x,worldY:world.y};
+      pointerPan=null;
+    }else{
+      pointerPan={id:e.pointerId,startX:pos.x,startY:pos.y,lastX:pos.x,lastY:pos.y,minX:view.minX,minY:view.minY,moved:false};
+    }
+  });
+
+  canvas.addEventListener('pointermove',e=>{
+    if(!view)return;
+    const rect=canvas.getBoundingClientRect(),pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
+    if(activeTool!=='select'&&activePointers.size===0){
+      hoverPoint=constrainDraftPoint(snapWorld(screenToWorld(pos.x,pos.y)));
+      updateCursorCoords(e);render();return;
+    }
+    if(activePointers.has(e.pointerId))activePointers.set(e.pointerId,pos);
+    if(activePointers.size>=2){
+      const pts=[...activePointers.values()],mid=pointerMidpoint(pts[0],pts[1]),distance=Math.max(1,pointerDistance(pts[0],pts[1]));
+      if(!pinchGesture){const world=screenToWorld(mid.x,mid.y);pinchGesture={distance,scale:view.scale,worldX:world.x,worldY:world.y};}
+      const nextScale=Math.max(fitScale*.05,Math.min(fitScale*20,pinchGesture.scale*distance/pinchGesture.distance));
+      const rangeX=(view.w-view.pad*2)/nextScale,rangeY=(view.h-view.pad*2)/nextScale;
+      view.scale=nextScale;view.minX=pinchGesture.worldX-(mid.x-view.pad)/nextScale;view.maxX=view.minX+rangeX;
+      view.minY=pinchGesture.worldY-(view.h-view.pad-mid.y)/nextScale;view.maxY=view.minY+rangeY;
+      render();syncZoomControl();
+    }else if(pointerPan&&pointerPan.id===e.pointerId){
+      const dx=pos.x-pointerPan.startX,dy=pos.y-pointerPan.startY;
+      if(Math.abs(dx)+Math.abs(dy)>3)pointerPan.moved=true;
+      if(pointerPan.moved){const rangeX=(view.w-view.pad*2)/view.scale,rangeY=(view.h-view.pad*2)/view.scale;view.minX=pointerPan.minX-dx/view.scale;view.maxX=view.minX+rangeX;view.minY=pointerPan.minY+dy/view.scale;view.maxY=view.minY+rangeY;render();}
+    }
+    updateCursorCoords(e);
+  });
+
+  function endPointer(e){
+    const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const wasClick=pointerPan&&pointerPan.id===e.pointerId&&!pointerPan.moved&&activePointers.size===1;
+    activePointers.delete(e.pointerId);
+    if(wasClick)inspectAt(x,y);
+    pinchGesture=null;pointerPan=null;
+    if(activePointers.size===1){
+      const [id,pos]=[...activePointers.entries()][0];
+      pointerPan={id,startX:pos.x,startY:pos.y,lastX:pos.x,lastY:pos.y,minX:view.minX,minY:view.minY,moved:false};
+    }
+  }
+  canvas.addEventListener('pointerup',endPointer);
+  canvas.addEventListener('pointercancel',endPointer);
+  canvas.addEventListener('dblclick',fitToDrawing);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();zoomView(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+  canvas.addEventListener('pointerleave',()=>{if(activePointers.size===0){document.getElementById('cursorCoords').textContent='X: — · Y: —';if(activeTool!=='select'){hoverPoint=null;activeSnap=null;render();}}});
+  if('ResizeObserver'in window)new ResizeObserver(fitCanvas).observe(stage);else window.addEventListener('resize',fitCanvas);
+  updateLayerCounts();
+  syncLayerRows();
+  setActiveTool('select');
+  fitCanvas();
+})();
+</script>
+</body>
+</html>

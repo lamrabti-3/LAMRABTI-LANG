@@ -1,0 +1,36 @@
+# LAM-E / KHUFU GREAT PYRAMID
+# Educational geometry model. Units: metres, unless otherwise stated.
+# Original dimensions are approximate archaeological values.
+
+base_side = 230.3
+original_height = 146.5
+half_base = base_side / 2
+base_area = base_side * base_side
+pyramid_volume = base_area * original_height / 3
+base_perimeter = base_side * 4
+slope_ratio = original_height / half_base
+face_slope_degrees = 51.83
+
+# King's Chamber approximate clear dimensions (metres)
+kings_length = 10.5
+kings_width = 5.2
+kings_height = 5.8
+kings_floor_area = kings_length * kings_width
+
+print("GREAT PYRAMID OF KHUFU - GEOMETRY REPORT")
+print("Base side (m):")
+print(base_side)
+print("Original height (m):")
+print(original_height)
+print("Base area (m2):")
+print(base_area)
+print("Base perimeter (m):")
+print(base_perimeter)
+print("Idealized pyramid volume (m3):")
+print(pyramid_volume)
+print("Face slope angle (degrees, approximate):")
+print(face_slope_degrees)
+print("Half-base / rise ratio:")
+print(slope_ratio)
+print("King's Chamber floor area (m2, approximate):")
+print(kings_floor_area)
